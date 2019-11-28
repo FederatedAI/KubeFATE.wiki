@@ -64,5 +64,4 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
 
 - The `storage-service` of `egg` service requires CPU instruction set like `avx2` etc. Please make sure your CPU supports these instructions otherwise the `storage-service` will fail to start with the following error:
 
-```Illegal instruction (core dumped)```
-
+    ```Illegal instruction (core dumped)```
