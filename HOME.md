@@ -4,7 +4,7 @@
 
 ### 1. When launching a cluster using docker-compose, the Python container initialization restarts several times.
 
-Because the python container needs to connect to the mysql container, the python container will fail to start and restart automatically before mysql completes its initialization.
+Because the python container needs to connect to the MySQL container, the python container will fail to start and restart automatically before MySQL completes its initialization.
 
 ### 2. How to clean up data of FATE cluster created using docker-compose？
 
