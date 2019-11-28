@@ -24,7 +24,7 @@ $ rm -rf ../confs-<id>/         # delete docker-compose deployment file
 
 ### 1. Failed when helm installing for each namespace.
 
-When runing helm install:
+When running helm install:
 
 ```bash
 
@@ -34,9 +34,9 @@ Error: release fate-10000 failed: namespaces "fate-10000" is forbidden: User "sy
 
 ```
 
-That's because  Tiller doesnot have permission, please refer to this [issues](https://github.com/helm/helm/issues/3130#issuecomment-372931407)
+That's because  Tiller does not have permission, please refer to this [issues](https://github.com/helm/helm/issues/3130#issuecomment-372931407)
 
-### 2. How to clean up data of FATE cluster created using Kubernetes?
+### 2. How to clean up data of the FATE cluster created using Kubernetes?
 
 Use helm command to delete cluster:
 
@@ -61,4 +61,7 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
 - First check if all containers are running normally, especially `egg`, `roll`, `mate-service` containers.
 
 - It may be that computer resources are insufficient, such as memory, check the kernel log to verify if the OMM killer was invoked.
+
+- The `storage-service` of `egg` service requires CPU instruction set like `avx2` etc. Please make sure your CPU supports these instructions otherwise the storage-service will fail to start with the following error:
+```Illegal instruction (core dumped)```
 
