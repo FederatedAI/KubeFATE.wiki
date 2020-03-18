@@ -82,8 +82,9 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
   ```
   $ docker exec -it confs-xxx_egg_1 bash
   $ vi egg/conf/egg.properties
+
+  set `eggroll.computing.processor.session.max.count` to the output of step 1
   ```
-   set `eggroll.computing.processor.session.max.count` to the output of step 1
 
   3. Restart the egg container
   ```
