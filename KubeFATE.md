@@ -71,6 +71,7 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
    $ cat storage-service-cxx/logs/error.log
    ```
 - Decrease the `processor_count` of the egg service, if the job is able to start but can not finished.
+  
   For `Docker-Compose` deployment:
   1. Check the number(s) of processor with
   ```
