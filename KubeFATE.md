@@ -4,47 +4,12 @@
 
 ### 1. When launching a cluster using docker-compose, the Python container initialization restarts several times.
 
-Because the python container needs to connect to the MySQL container, the python container will fail to start and restart automatically before MySQL completes its initialization.
+TBD
 
 ### 2. How to clean up data of FATE cluster created using docker-compose？
 
 Login to the machine where the cluster is located, and run:
-
-```bash
-
-$ cd ~/confs-<id>/              # <id> is the party ID, like 10000, 9999 or exchange.
-
-$ docker-compose down           # Stop and remove containers, networks, images, and volumes
-
-$ rm -rf ../confs-<id>/         # delete docker-compose deployment file
-
-```
-
-## Kubernetes
-
-### 1. Failed when helm installing for each namespace.
-
-When running helm install:
-
-```bash
-
-helm install --name=fate-10000 --namespace=fate-10000 ./fate-10000/
-
-Error: release fate-10000 failed: namespaces "fate-10000" is forbidden: User "system:serviceaccount:kube-system:default" cannot get resource "namespaces" in API group "" in the namespace "fate-10000"
-
-```
-
-That's because  Tiller does not have permission, please refer to this [issues](https://github.com/helm/helm/issues/3130#issuecomment-372931407)
-
-### 2. How to clean up data of the FATE cluster created using Kubernetes?
-
-Use helm command to delete cluster:
-
-```bash
-
-helm del --purge fate-9999 
-
-```
+TBD
 
 ## Usage
 
@@ -90,3 +55,8 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
   ```
   $ docker restart confs-xxx_egg_1
   ```
+For `k8s-deploy`, to change the egg setting for example in namespace fate-9999 with,
+```
+kubectl edit configmap egg-config -n fate-9999
+```
+by default, the `eggroll.computing.processor.session.max.count` is set to 16, change it to match your CPU processor, then save it and restart the egg pod. The egg pod with restart by itself.
