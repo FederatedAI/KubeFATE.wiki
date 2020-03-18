@@ -78,7 +78,7 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
   $ cat /proc/cpuinfo | grep processor | wc -l
   ```
 
-  2. Log in the egg container and update config
+  2. Log in to the egg container and update config
   ```
   $ docker exec -it confs-xxx_egg_1 bash
   $ vi egg/conf/egg.properties
