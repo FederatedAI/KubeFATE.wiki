@@ -71,4 +71,20 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
    $ cat storage-service-cxx/logs/error.log
    ```
 - Decrease the `processor_count` of the egg service, if the job is able to start but can not finished.
-  
+  For `Docker-Compose` deployment:
+  1. Check the number(s) of processor with
+  ```
+  $ cat /proc/cpuinfo | grep processor | wc -l
+  ```
+
+  2. Log in the egg container and update config
+  ```
+  $ docker exec -it confs-xxx_egg_1 bash
+  $ vi egg/conf/egg.properties
+  ```
+   set `eggroll.computing.processor.session.max.count` to the output of step 1
+
+  3. Restart the egg container
+  ```
+  $ docker restart confs-xxx_egg_1
+  ```
