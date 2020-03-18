@@ -55,8 +55,8 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
   ```
   $ docker restart confs-xxx_egg_1
   ```
-For `k8s-deploy`, to change the egg setting (e.g. in namespace fate-9999) with,
-```
-kubectl edit configmap egg-config -n fate-9999
-```
-by default, the `eggroll.computing.processor.session.max.count` is set to 16, change it to match your CPU processor, then save it and restart the egg pod. The egg pod with restart by itself.
+  For `k8s-deploy`, to change the egg setting (e.g. in namespace fate-9999) with,
+  ```
+  kubectl edit configmap egg-config -n fate-9999
+  ```
+  by default, the `eggroll.computing.processor.session.max.count` is set to 16, change it to match your CPU processor, then save it and restart the egg pod. The egg pod with restart by itself.
