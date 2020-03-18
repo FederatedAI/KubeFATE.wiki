@@ -70,3 +70,5 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
    $ docker exec -it confs-xxxx_egg_1 bash
    $ cat storage-service-cxx/logs/error.log
    ```
+- Decrease the `processor_count` of the egg service, if the job is able to start but can not finished.
+  
