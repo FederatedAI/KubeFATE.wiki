@@ -93,28 +93,28 @@ Notebook更改自FATE的["pipeline-mini-demo.py"](https://github.com/FederatedAI
 在下面的代码中定义了`guest_train_data`和`host_train_data`两个数据集，并把原数据"breast_hetero_guest.csv"和
 "breast_hetero_host.csv"分别上传到对应的数据集当中。
 
-![upload_data](https://raw.githubusercontent.com/FederatedAI/KubeFATE/tree/master/docs/images/Upload%20Data.png)
+![upload_data](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Upload%20Data.png)
 
 #### 定义训练组件
 
 在下面的代码中首先用`guest_train_data`、`host_train_data`、`guest_eval_data`、`host_eval_data`指定了任务所需要用到的数据。在任务的pipeline通过`PipeLine()`初始化之后，使用`set_initiator`和`set_roles`来设定guest和host的相关信息。最后定义了Reader、DataIO、Intersection和HeteroLR。其中reader_0和reader_1分别用于读取训练和验证的数据；dataio_0和dataio_1用于把读取到的数据转为后续组件使用所需的格式；intersection_0和intersection_1分别用于求训练数据集和验证数据集的交集；hetero_lr_0则定义了异构逻辑回归算法的具体参数。
 
-![define_training_components](https://raw.githubusercontent.com/FederatedAI/KubeFATE/tree/master/docs/images/Define%20Training%20Components.png)
+![define_training_components](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Define%20Training%20Components.png)
 
 #### 构建训练流程并执行
 
 这个代码段首先通过调用`add_component()`把上一步定义的组件加入到了任务的pipeline中，调用的顺序需要与组件的执行顺序一致。然后通过`compile()`来验证和编译pipeline，接着通过`job_parameters`来指定任务的计算引擎、工作模式等参数，最后调用`fit`来提交并运行任务。
 
-![compose_and_execute_training](https://raw.githubusercontent.com/FederatedAI/KubeFATE/tree/master/docs/images/Compose%20Pipeline%20and%20Execute.png)
+![compose_and_execute_training](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Compose%20Pipeline%20and%20Execute.png)
 
 #### 定义并执行预测
 
 预测的任务通过一个新的pipeline实例`predict_pipeline`来完成。在预测前需要通过`pipeline.deploy_component()`来部署必要的组件，然后在`predict_pipeline`中使用。
 
-![compose_and_execute_prediction](https://raw.githubusercontent.com/FederatedAI/KubeFATE/tree/master/docs/images/Compose%20Pipeline%20of%20Prediction.png)
+![compose_and_execute_prediction](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Compose%20Pipeline%20of%20Prediction.png)
 
 预测的结果可以通过FATEBoard的来查看，结果如下：
-![fateboard_result](https://raw.githubusercontent.com//FederatedAI/KubeFATE/tree/master/docs/images/FATE%20Board%20Result.png)
+![fateboard_result](https://raw.githubusercontent.com//FederatedAI/KubeFATE/master/docs/images/FATE%20Board%20Result.png)
 
 目前在FATE中已经自带了很多使用"Pipeline"的例子: [examples/pipeline](https://github.com/FederatedAI/FATE/tree/master/examples/pipeline)，感兴趣的读者可以把它们转换到Notebook里面来使用。
 
