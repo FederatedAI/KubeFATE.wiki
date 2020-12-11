@@ -21,7 +21,8 @@ $ jupyter notebook --ip=0.0.0.0 --port=20000 --allow-root --debug --no-browser -
 ```
 上面的第二条命令会启动Juypter Notebook服务并监听**20000**端口，待服务启动完毕后则可以通过的方式"IP：Port"的方式访问Notebook，下图展示通过浏览器访问Notebook服务。
 
-![notebook](https://github.com/FederatedAI/KubeFATE/tree/master/docs/images/Notebook Screenshot.png)
+
+![notebook](https://github.com/FederatedAI/KubeFATE/tree/master/docs/images/Notebook&nbspScreenshot.png)
 
 **通过KubeFATE部署的Jupyter Notebook自带了一些例子，这些例子是通过[fml_manager](https://kubefate.readthedocs.io/py-modindex.html)来跟FATE集群进行交互的，在不久的未来fml_manager将与fate_client进行整合，因此本文不再详述。**
 
