@@ -240,7 +240,7 @@ python run_toy_example.py 9999 10000 1
 
 ### 使用FATE
 
-在使用WSL部署的时候，屏幕显示有fateboard和nootbook的地址
+在使用WSL部署的时候，屏幕显示有fateboard和notebook的地址
 
 ![image-20201119125336176](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/image-20201119125336176.jpg)
 
