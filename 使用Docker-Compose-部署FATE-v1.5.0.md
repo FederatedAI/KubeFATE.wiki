@@ -1,20 +1,20 @@
 FATE已经发布了首个长期支持版本，怎样快速体验新版本的FATE来做联邦学习的实验任务呢，接下来我们带领大家一起使用docker-compose来快速部署FATE v1.5.0 LTS。
 
-本文将指导你在两台linux主机上使用docker-compose部署两方的FATE集群。
+本文将指导你在两台Linux主机上使用docker-compose部署两方的FATE集群。
 
 ### 准备环境
 
-使用docker-compose部署FATE需要三台linux的机器，两个工作机和一个部署机。
+使用docker-compose部署FATE需要三台Linux的机器，两个工作机和一个部署机。
 
 #### 硬件需求
 
-- 两台工作机，linux系统，推荐配置为：8核，16G内存以上；
+- 两台工作机，Linux系统，推荐配置为：8核，16G内存以上；
 
-- 一台部署机，只需要是linux环境的机器就可以；
+- 一台部署机，只需要是Linux环境的机器就可以；
 
 
 
-本文使用vmware workstation来新建两台虚拟机，部署机使用本机的Windows的WSL环境，也可以使用上边两台机器的任意一台。
+本文使用VMware workstation来新建两台虚拟机，部署机使用本机的Windows的WSL环境，也可以使用上边两台机器的任意一台。
 
 安装部署环境信息如下：
 
