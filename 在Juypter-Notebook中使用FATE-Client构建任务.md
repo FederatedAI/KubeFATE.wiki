@@ -26,7 +26,7 @@ $ jupyter notebook --ip=0.0.0.0 --port=20000 --allow-root --debug --no-browser -
 **通过KubeFATE部署的Jupyter Notebook自带了一些例子，这些例子是通过[fml_manager](https://kubefate.readthedocs.io/py-modindex.html)来跟FATE集群进行交互的，在不久的未来fml_manager将与fate_client进行整合，因此本文不再详述。**
 
 ## FATE Client简介
-目前[fate_client](https://github.com/FederatedAI/FATE/tree/master/python/fate_client)已经打包上传到了[pypi](https://pypi.org/project/fate-client/)上，因此可直接通过`pip install`的方式来安装。
+目前[fate_client](https://github.com/FederatedAI/FATE/tree/master/python/fate_client)已经打包上传到了[PyPI](https://pypi.org/project/fate-client/)上，因此可直接通过`pip install`的方式来安装。
 
 从代码上来看其主要分为了三个部分，分别如下：
 
