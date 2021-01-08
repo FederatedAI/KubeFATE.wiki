@@ -6,7 +6,7 @@ FATE在1.5有两个比较重要的改动，一个是可以使用Spark作为底�
 
 ## Jupyter Notebook环境准备
 
-对于使用[KubeFATE](https://github.com/FederatedAI/KubeFATE)来部署集群的用户来说，部署完成后通过`docker`或则`kubectl`命令列出容器时会发现一个名为"client"的容器。该容器是是一个Jupyter Notebook服务，**并且已经集成了"fate_client"**，因此用户打开Notebook后可以直接使用相应的包与FATE集群进行交互。
+对于使用[KubeFATE](https://github.com/FederatedAI/KubeFATE)来部署集群的用户来说，部署完成后通过`docker`或者`kubectl`命令列出容器时会发现一个名为"client"的容器。该容器是是一个Jupyter Notebook服务，**并且已经集成了"fate_client"**，因此用户打开Notebook后可以直接使用相应的包与FATE集群进行交互。
 
 Notebook服务的访问方式根据部署方式而异，详情如下：
 
