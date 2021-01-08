@@ -2,8 +2,8 @@
 KubeFATE按照部署环境分成Docker-Compose与Kubernetes两部分。前者作为快速上手的实验环境，后者为生产系统FATE集群设计。本文主要针对在Kubernetes环境进行讨论。目标是有自定义FATE部署的高级用户的如何自定义部署模块，增减FATE模块等需求。
 
 KubeFATE分成两部分，KubeFATE CLI与KubeFATE服务。其中KubeFATE CLI是可执行二进制文件，直接下载到客户机使用；KubeFATE服务一般部署在与FATE，FATE-Serving一致的Kubernetes上，并且设置Service Account，使得KubeFATE服务有权限创建Pod, Service，Ingress, 具体的步骤可以参考：
-1. xxxx (MiniKube那篇文章)
-2. xxxx （陈龙那篇文章）
+1. [使用KubeFATE在Kubernetes上部署联邦学习集群（v1.5.0版本）](https://github.com/FederatedAI/KubeFATE/wiki/%E4%BD%BF%E7%94%A8KubeFATE%E5%9C%A8Kubernetes%E4%B8%8A%E9%83%A8%E7%BD%B2%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0%E9%9B%86%E7%BE%A4%EF%BC%88v1.5.0%E7%89%88%E6%9C%AC%EF%BC%89)
+2. [使用KubeFATE在kubernetes上部署FATE集群](https://github.com/FederatedAI/KubeFATE/wiki/%E4%BD%BF%E7%94%A8KubeFATE%E5%9C%A8kubernetes%E4%B8%8A%E9%83%A8%E7%BD%B2FATE%E9%9B%86%E7%BE%A4)
 
 KubeFATE CLI提供了相应的命令，包括集群管理（`kubefate cluster`）、任务管理（`kubefate job`），Chart管理（`kubefate chart`），用户管理（`kubefate user`）四大部分。具体可参考`kubefate help`。接收用户指令后通过调用KubeFATE服务的RESTful API实现FATE, FATE Serving的集群管理。 KubeFATE服务的底层是基于Helm v3。用户传入的指令会经过渲染得到Helm Chart，并通过任务分配进行部署操作。
 
