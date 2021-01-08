@@ -1,6 +1,6 @@
 ## 概要
 
-联邦学习框架[FATE](https://github.com/FederatedAI/FATE)发布了1.5版本。由于该版本为长期支持版本（LTS），因此无论是在性能和稳定性上相对于之前的版本都有了比较大的提升，建议还没有升级的用户可以及时更新。
+联邦学习开源框架[FATE](https://github.com/FederatedAI/FATE)发布了1.5版本。由于该版本为长期支持版本（LTS），因此无论是在性能和稳定性上相对于之前的版本都有了比较大的提升，建议还没有升级的用户可以及时更新。
 
 FATE在1.5有两个比较重要的改动，一个是可以使用Spark作为底层计算引擎；另一个则是提供了["fate_client"](https://github.com/FederatedAI/FATE/tree/master/python/fate_client)开发工具。后者在很大程度上方便了用户与FATE集群的交互,本文将配合Juypter Notebook来着重介绍"fate_client"的使用。而对使用Spark作为底层计算引擎感兴趣的读者可以关注本系列文章，我们将会在后续文章中对其架构和使用进行介绍。
 
