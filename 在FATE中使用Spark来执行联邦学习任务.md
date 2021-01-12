@@ -1,5 +1,5 @@
 ## 概要
-在上篇文章[在Juypter Notebook中使用FATE Client构建任务](https://gitlab.eng.vmware.com/fate/kubefatedocs/-/merge_requests/1)中提到，FATE 1.5 LTS版本支持用户使用Spark作为底层的计算引擎，本文将对其实现细节以及使用进行简单介绍，方便用户在实际的使用过程中进行调优或者排查错误。
+在上篇文章[在Juypter Notebook中使用FATE Client构建任务](https://github.com/FederatedAI/KubeFATE/wiki/%E5%9C%A8Juypter-Notebook%E4%B8%AD%E4%BD%BF%E7%94%A8FATE-Client%E6%9E%84%E5%BB%BA%E4%BB%BB%E5%8A%A1)中提到，FATE 1.5 LTS版本支持用户使用Spark作为底层的计算引擎，本文将对其实现细节以及使用进行简单介绍，方便用户在实际的使用过程中进行调优或者排查错误。
 
 ## 使用分布式计算引擎的意义
 在FATE中一个比较重要的组件是["FATE Flow"](https://github.com/FederatedAI/FATE/tree/v1.5.0/python/fate_flow)，它负责对用户任务的管理和调度。如[官方文档](https://github.com/FederatedAI/FATE#install)所示，"FATE Flow"的工作模式有两种，分别为单机(standalone)和集群(cluster)模式。单机模式中，数据的存储以及计算都在"FATE Flow"本地执行因此无法有效扩展，所以单机模式主要用于学习以及测试。而在集群模式中，数据的存储以及计算不再通过本地而是下发到分布式的集群中执行，而集群的大小可以根据实际的业务需求来进行伸缩，可满足不同数据集规模的需求。
