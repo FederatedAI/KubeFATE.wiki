@@ -6,7 +6,7 @@
 
 FATE默认支持使用["eggroll"](https://github.com/WeBankFinTech/eggroll)作为其底下计算和存储的集群，在经过了不断的迭代和优化之后目前已经能够满足大多数联邦学习应用场景的需求。eggroll本身是一个相对独立的集群，它对外提供一个统一的入口以及一组[API](https://github.com/WeBankFinTech/eggroll/blob/main/doc/api.md)，外部应用可以通过RPC调用的方式把任务发送到eggroll集群上执行，而eggroll本身是支持横向扩展的因此用户可以根据实际场景调整集群的规模。
 
-FATE在1.5中彻底重构了Apache Spark作为计算引擎部分，并提供正式支持。Spark是一个得到业界广泛认可的内存型(in-memory)计算引擎，由于其简单、高效和集群管理工具成熟等特性，因此在许多公司的生产环境中被大规模部署和使用。这也是FATE支持使用它的主要原因之一。由于技术原因，目前FATE对使用Spark的支持还不够完善，暂时还不能满足大规模样本(百万级别)的训练任务，但优化的工作已在进行中。
+FATE在1.5中彻底重构了Apache Spark作为计算引擎部分，并提供正式支持。Spark是一个得到业界广泛认可的内存型(in-memory)计算引擎，由于其简单、高效和集群管理工具成熟等特性，因此在许多公司的生产环境中被大规模部署和使用。这也是FATE支持使用它的主要原因之一。由于技术原因，目前FATE对使用Spark的支持还不够完善，暂时还不能满足大规模样本(千万级别)的训练任务，但优化的工作已在进行中。
 
 [KubeFATE](https://github.com/FederatedAI/KubeFATE/tree/v1.5.0)在1.5版本支持了FATE On Spark的部署，它可以通过容器的方式启动一个Spark集群来为FATE提供计算服务，详情可参考下面的章节：使用Spark作为计算引擎。
 
