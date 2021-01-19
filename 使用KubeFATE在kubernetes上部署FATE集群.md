@@ -1,3 +1,7 @@
+# 使用KubeFATE在kubernetes上部署FATE集群
+
+
+
 ## 概述
 
 ### FATE介绍
@@ -364,16 +368,16 @@ exchange（星型）：
 
 ##### exchange模式
 
-也叫星型部署模式，所有的Party只需要配置exchange集群的信息，就可以通过exchange连接其他的Party，exchange负责管理所有机器的
+也叫星型部署模式，所有的Party只需要配置exchange集群的信息，就可以通过exchange连接其他的Party，exchange负责管理所有Party的集群信息
 
 如果使用exchange模式部署，只需要配置`rollsite.exchange`即可连接exchange集群。exchange集群则需要配置各方的Party信息（[exchange集群配置](#FATE exchange)）。
 
-##### spark模式
+##### Spark模式
 
-当FATE使用spark计算引擎，集群的连接方式不同于之前，类似于直连模式，不过互联要包含两个个组件nginx和rabbitmq。
+当FATE使用Spark计算引擎，集群的连接方式不同于之前，类似于直连模式，不过互联要包含两个个组件nginx和rabbitmq。
 
 
-FATE使用spark的party之间互联就需要配置nginx的route_table和rabbitmq的route_table。
+FATE使用Spark的party之间互联就需要配置nginx的route_table和rabbitmq的route_table。
 
 - nginx的route_table需要配置对方集群的nginx和python的grpcNodePort。
 
@@ -408,24 +412,24 @@ FATE使用spark的party之间互联就需要配置nginx的route_table和rabbitmq
 
 如果使用eggroll引擎，还需要[rollsite, clustermanager, nodemanager]
 
-如果使用spark引擎，还需要[spark, hdfs, nginx, rabbitmq]
+如果使用Spark引擎，还需要[spark, hdfs, nginx, rabbitmq]
 
 可选组件[fateboard, client]
 
 
 
-FATE支持两种计算引擎eggroll和spark。所以下面针对两种配置做详细说明。
+FATE支持两种计算引擎eggroll和Spark。所以下面针对两种配置做详细说明。
 
-- backend: FATE使用的计算引擎（eggroll、spark）
+- backend: FATE使用的计算引擎（eggroll、Spark）
 - python：fateflow的一些配置
   - type：fateflow服务端口的暴露方式，对应Kubernetes的service的type
   - httpNodePort：如果上边选择的是NodePort，fateflow http端口的配置
   - grpcNodePort：如果上边选择的是NodePort，fateflow grpc端口的配置
   - nodeSelector：将 Pod 分配给某一节点，[nodeselector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector)
-  - spark：[FATE on spark](FATE on spark)的配置
-  - hdfs：[FATE on spark](FATE on spark)的配置
-  - rabbitmq：[FATE on spark](FATE on spark)的配置
-  - nginx：[FATE on spark](FATE on spark)的配置
+  - spark：[FATE on Spark](FATE on Spark)的配置
+  - hdfs：[FATE on Spark](FATE on Spark)的配置
+  - rabbitmq：[FATE on Spark](FATE on Spark)的配置
+  - nginx：[FATE on Spark](FATE on Spark)的配置
 - mysql：mysql的一些配置（使用其他mysql可以不配置这里）
   - ip：mysql的kubernetes内部名称（不要修改）
   - port：mysql的port（不要修改）
@@ -489,11 +493,11 @@ FATE支持两种计算引擎eggroll和spark。所以下面针对两种配置做�
 
 
 
-##### FATE on spark
+##### FATE on Spark
 
-使用spark计算引擎，除了基础组件，还需要[spark, hdfs, nginx, rabbitmq]这些组件。
+使用Spark计算引擎，除了基础组件，还需要[spark, hdfs, nginx, rabbitmq]这些组件。
 
-使用cluster-spark.yaml，默认会部署一个FATE on spark的FATE集群。
+使用cluster-spark.yaml，默认会部署一个FATE on Spark的FATE集群。
 
 默认的部署实现，体现在Kubernetes上的资源有以下这些：
 
@@ -504,9 +508,9 @@ FATE支持两种计算引擎eggroll和spark。所以下面针对两种配置做�
 | Ingress        | client, fateboard, rabbitmq, spark                           |
 | ConfigMap      | datanode-env, eggroll-config, fateboard-config, mysql-config, namenode-config, namenode-env, nginx-config, python-config, rabbitmq-config |
 
-下面是使用spark计算引擎需要的组件配置
+下面是使用Spark计算引擎需要的组件配置
 
-- spark：spark组件的一些配置
+- spark：Spark组件的一些配置
   - master：master节点的配置
     - Image：master的镜像
     - ImageTag：TAG
@@ -655,15 +659,12 @@ rollsite:
 EOF
 ```
 
-> <span style="color:red">当前版本v1.5.0，FATE on spark不支持exchange模式.</span >
-
+> <span style="color:red">当前版本v1.5.0，FATE on Spark不支持exchange模式.</span >
 
 
 ### 参与其中
 
 如果你对KubeFATE有什么建议或者想法，可以在GitHub[KubeFATE](https://github.com/FederatedAI/KubeFATE)上提issue和PR
-
-
 
 ## 相关链接
 
