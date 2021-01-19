@@ -1,7 +1,3 @@
-# 使用KubeFATE在kubernetes上部署FATE集群
-
-
-
 ## 概述
 
 ### FATE介绍
