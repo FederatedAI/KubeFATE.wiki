@@ -65,29 +65,29 @@ KubeFATE是FATE的容器化部署的支持项目，主要包括FATE的docker-com
 
 KubeFATE主要由VMware中国研发中心实验室，微众银行，GitHub用户等开源贡献，随着容器化技术的发展，相关技术也越来越成熟，出现了多优秀的项目[Kubernetes](https://kubernetes.io/)、[Docker](https://www.docker.com/)、[Harbor](https://github.com/goharbor/harbor)等。容器化部署应用解决了很多部署问题，还大大提高了研发运维效率，容器化部署将是未来服务运维的重要方式。在生产环境的容器化部署首先想到就是Kubernetes，使用KubeFATE部署FATE将是你部署FATE的首要选择。
 
-### `kubefate`的介绍
+### KubeFATE的介绍
 
-`kubefate`是对FATE的Kubernetes部署的具体实现。`kubefate`使用`golang`开发，通过一个部署在Kubernetes上的server服务来实现对Kubernetes的操作，可以实现集群外对FATE的部署操作，通过简单命令行实现简单快速的FATE集群的部署运维工作。
+KubeFATE是对FATE的Kubernetes部署的具体实现。KubeFATE使用`golang`开发，通过一个部署在Kubernetes上的server服务来实现对Kubernetes的操作，可以实现集群外对FATE的部署操作，通过简单命令行实现简单快速的FATE集群的部署运维工作。
 
-`kubefate`的项目地址https://github.com/FederatedAI/KubeFATE/tree/master/k8s-deploy。
+KubeFATE的项目地址https://github.com/FederatedAI/KubeFATE/tree/master/k8s-deploy。
 
-### `kubefate`部署架构
+### KubeFATE部署架构
 
 ![img](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/kfha.jpg)
 
-### `kubefate`的相关知识
+### KubeFATE的相关知识
 
-`kubefate`部署FATE可以通过命令行或者rest API来操作，可以操作的资源如下：
+KubeFATE部署FATE可以通过命令行或者rest API来操作，可以操作的资源如下：
 
 #### Cluster
 
-cluster是`kubefate`的主要资源，`kubefate`每成功部署一个FATE就会生成一个cluster，每一个cluster对应一组Kubernetes的资源，包含FATE(Training)和FATE-Serving两种类型。
+cluster是KubeFATE的主要资源，KubeFATE每成功部署一个FATE就会生成一个cluster，每一个cluster对应一组Kubernetes的资源，包含FATE(Training)和FATE-Serving两种类型。
 
 命令行和API主要有install update delete describe list五种操作。
 
 #### Job
 
-job是`kubefate`部署cluster的时候产生的中间资源，负责完成cluster在Kubernetes上对应的操作，包括三种类型Install、Update和Delete。
+job是KubeFATE部署cluster的时候产生的中间资源，负责完成cluster在Kubernetes上对应的操作，包括三种类型Install、Update和Delete。
 
 执行的基本过程分四步：1.生成job的元数据，2.执行对应类型的cluster操作，3.检查操作是否成功，4.更新job的状态。
 
@@ -95,21 +95,21 @@ job是`kubefate`部署cluster的时候产生的中间资源，负责完成cluste
 
 #### Chart
 
-chart是`kubefate`存储不同类型不同版本的FATE的Yaml模板文件，是Helm Chart的超集，相比普通Helm Chart多了一个values-template文件。所有的chart文件可以从https://github.com/FederatedAI/KubeFATE/tree/gh-pages/package下载。
+chart是KubeFATE存储不同类型不同版本的FATE的Yaml模板文件，是Helm Chart的超集，相比普通Helm Chart多了一个values-template文件。所有的chart文件可以从https://github.com/FederatedAI/KubeFATE/tree/gh-pages/package下载。
 
 命令行和API主要有upload list delete三种操作。
 
 #### User
 
-是`kubefate`对命令行的认证信息的体现。
+是KubeFATE对命令行的认证信息的体现。
 
 ### 部署过程
 
-#### 部署`kubefate`
+#### 部署KubeFATE
 
-##### 下载`kubefate`安装包
+##### 下载KubeFATE安装包
 
-`kubefate`安装包可以从GitHub的KubeFATE release下载(https://github.com/FederatedAI/KubeFATE/releases)
+KubeFATE安装包可以从GitHub的KubeFATE release下载(https://github.com/FederatedAI/KubeFATE/releases)
 
 ```bash
 version=v1.5.0
@@ -133,21 +133,21 @@ $ ls
 cluster-serving.yaml cluster-spark.yaml  cluster.yaml  config.yaml  examples  kubefate  kubefate.yaml  rbac-config.yaml
 ```
 
-##### 安装`kubefate` server
+##### 安装KubeFATE server
 
-`kubefate`使用之前你需要在Kubernetes上部署`kubefate` server。
+KubeFATE使用之前你需要在Kubernetes上部署KubeFATE server。
 
-这部分包含`kubefate` server的namespace和RBAC权限，官方默认的权限是cluster-admin，对kubernetes的RBAC机制比较了解的可以自己修改。
+这部分包含KubeFATE server的namespace和RBAC权限，官方默认的权限是cluster-admin，对kubernetes的RBAC机制比较了解的可以自己修改。
 
-还包含`kubefate`所使用的秘钥，MySQL的用户名密码和`kubefate`的用户名密码，部署之前建议先修改一下。
+还包含KubeFATE所使用的秘钥，MySQL的用户名密码和KubeFATE的用户名密码，部署之前建议先修改一下。
 
 ```bash
 kubectl apply -f rbac-config.yaml
 ```
 
-接下来就可以部署`kubefate` server了。
+接下来就可以部署KubeFATE server了。
 
-这个部署包含两部分：`kubefate`和MariaDB(MySQL)，总共包含5个Kubernetes组件，分别是`kubefate`和MariaDB的Deployment与Service、`kubefate`的Ingress。
+这个部署包含两部分：KubeFATE和MariaDB(MySQL)，总共包含5个Kubernetes组件，分别是KubeFATE和MariaDB的Deployment与Service、KubeFATE的Ingress。
 
 ```bash 
 $ kubectl apply -f kubefate.yaml
@@ -158,11 +158,11 @@ service/kubefate created
 ingress.networking.k8s.io/kubefate created
 ```
 
-可以看到5个Kubernetes组件成功创建，如果deployment创建的pod状态正常那么说明`kubefate` server已经部署成功。
+可以看到5个Kubernetes组件成功创建，如果deployment创建的pod状态正常那么说明KubeFATE server已经部署成功。
 
-##### `kubefate`命令行对接
+##### KubeFATE命令行对接
 
-`kubefate`命令行是`kubefate` server的API调用实现，通过架构图我们知道`kubefate`部署FATE是`kubefate` server通过call Kubernetes API 来实现的，`kubefate`命令行与`kubefate` server的通信是通过Ingress暴露的URL <u>kubefate.net</u>来实现，所以`kubefate`命令行可以在任意一台可以访问Ingress入口的机器使用，只需要配置hosts文件即可。
+KubeFATE命令行是KubeFATE server的API调用实现，通过架构图我们知道KubeFATE部署FATE是KubeFATE server通过call Kubernetes API 来实现的，KubeFATE命令行与KubeFATE server的通信是通过Ingress暴露的URL <u>kubefate.net</u>来实现，所以KubeFATE命令行可以在任意一台可以访问Ingress入口的机器使用，只需要配置hosts文件即可。
 
 例如：
 
@@ -183,26 +183,26 @@ $ kubefate version
 这里报错，原因一般有两点：
 
 1. 没有ingress-controller；
-2. `kubefate`的pod没有成功运行（第一次运行初始化数据库会需要一点时间）。
+2. KubeFATE的pod没有成功运行（第一次运行初始化数据库会需要一点时间）。
 
-`kubefate`部署成功就可以使用`kubefate`部署FATE了。
+KubeFATE部署成功就可以使用KubeFATE部署FATE了。
 
-#### 使用`kubefate`部署FATE
+#### 使用KubeFATE部署FATE
 
-使用`kubefate cluster install`命令，可以用`kubefate`安装一个指定FATE集群。使用`--help`参数可以更好的使用`kubefate`命令。
+使用`kubefate cluster install`命令，可以用KubeFATE安装一个指定FATE集群。使用`--help`参数可以更好的使用KubeFATE命令。
 
-在安装之前，集群的参数可以通过配置cluster.yaml实现。详细的配置可以看配置介绍部分[配置介绍](#`kubefate`部署FATE的配置介绍)。
+在安装之前，集群的参数可以通过配置cluster.yaml实现。详细的配置可以看配置介绍部分[配置介绍](#KubeFATE部署FATE的配置介绍)。
 
 ```bash
 $ kubefate cluster install -f cluster.yaml
 create job success, job id=94107328-958e-4fa6-8fa7-9a2b975114de
 ```
 
-`kubefate`对集群的安装更改删除都会生成一个job，使用`kubefate job describe <job_id>`可以查看对应操作的进度。
+KubeFATE对集群的安装更改删除都会生成一个job，使用`kubefate job describe <job_id>`可以查看对应操作的进度。
 
 > <span style="color:red">*本文的FATE集群是FATE的泛指，包含FATE(Training)和FATE-Serving*</span >。
 
-`kubefate`的job分为三种：install、 update、 delete。
+KubeFATE的job分为三种：install、 update、 delete。
 
 - Install：创建Cluster
 
@@ -385,14 +385,14 @@ FATE使用Spark的party之间互联就需要配置nginx的route_table和rabbitmq
 
 > <span style="color:red">截至当前版本v1.5.0，FATE on spark不支持exchange模式.</span >
 
-### `kubefate`部署FATE的配置介绍
+### KubeFATE部署FATE的配置介绍
 
-使用`kubefate`可以部署两种集群类型，包含FATE(Training)和FATE-Serving，部署配置文件是YAML格式。
+使用KubeFATE可以部署两种集群类型，包含FATE(Training)和FATE-Serving，部署配置文件是YAML格式。
 
 #### 共同部分
 
 - name：集群名称，不能重复
-- namespace：对应Kubernetes的namespace资源，目前`kubefate`部署最好一个namespace下只部署这个FATE集群的资源
+- namespace：对应Kubernetes的namespace资源，目前KubeFATE部署最好一个namespace下只部署这个FATE集群的资源
 - chartName：FATE集群的类型，包括fate和fate-serving
 - chartVersion：FATE集群的版本，更多版本可以在这里找到https://github.com/FederatedAI/KubeFATE/tree/gh-pages/package
 - partyId：FATE的概念，标识区分不同集群
@@ -400,7 +400,7 @@ FATE使用Spark的party之间互联就需要配置nginx的route_table和rabbitmq
 - pullPolicy：Kubernetes镜像资源拉取策略，不填写默认是`IfNotPresent `
 - persistence：集群是否支持数据持久化
 - istio：是否启用istio，（[什么是istio？](https://istio.io/)）
-- modules：`Kubefate`支持分模块部署，这里可以选择需要部署的不同模块
+- modules：KubeFATE支持分模块部署，这里可以选择需要部署的不同模块
 
 其余配置根据不同的部署模式选择不同的配置。
 
@@ -477,7 +477,7 @@ FATE支持两种计算引擎eggroll和Spark。所以下面针对两种配置做�
   - type： rollsite端口的暴露方式，对应Kubernetes的service的type
   - nodePort：如果上边选择的是NodePort，这里可以配置具体的端口号，Kubernetes默认的范围是（30000-32767）
   - exchange：rollsite连接的exchange信息（ip和port）
-  - partyList：FATE连接其他party的信息，假如要连接已经使用`kubefate`部署了的一个FATE，根据前边[查看FATE集群信息](#查看FATE集群信息)，从中可以得到partyId、NodePort和NodeIP。
+  - partyList：FATE连接其他party的信息，假如要连接已经使用KubeFATE部署了的一个FATE，根据前边[查看FATE集群信息](#查看FATE集群信息)，从中可以得到partyId、NodePort和NodeIP。
   - nodeSelector：将 Pod 分配给某一节点，[nodeselector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector)
 - nodemanager：nodemanager组件的一些配置
   - count：部署nodemanager的数量
@@ -539,7 +539,7 @@ FATE支持两种计算引擎eggroll和Spark。所以下面针对两种配置做�
   - nodeSelector：将 Pod 分配给某一节点，[nodeselector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector)
   - type：nginx端口的暴露方式，对应Kubernetes的service的type
   - nodePort：如果上边选择的是NodePort，这里可以配置具体的端口号。
-  - route_table：配置FATE连接其他party的proxy和fateflow信息，假如要连接已经使用`kubefate`部署了的一个FATE，
+  - route_table：配置FATE连接其他party的proxy和fateflow信息，假如要连接已经使用KubeFATE部署了的一个FATE，
     - <party_id>： 其他party的id
       - proxy：其他party的proxy信息，对应对方party的nginx的ip和port
       - fateflow：其他party的fateflow信息，对应对方party的python模块的ip和grpcNodePort
@@ -660,7 +660,6 @@ EOF
 ```
 
 > <span style="color:red">当前版本v1.5.0，FATE on Spark不支持exchange模式.</span >
-
 
 ### 参与其中
 
