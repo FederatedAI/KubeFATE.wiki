@@ -108,18 +108,18 @@ chart是KubeFATE存储不同类型不同版本的FATE的Yaml模板文件，是He
 KubeFATE安装包可以从GitHub的KubeFATE release下载(https://github.com/FederatedAI/KubeFATE/releases)
 
 ```bash
-version=v1.5.0
+$ version=v1.5.0
 
 # 下载对应版本的KubeFATE
-wget https://github.com/FederatedAI/KubeFATE/releases/download/${version}/kubefate-k8s-${version}.tar.gz
+$ wget https://github.com/FederatedAI/KubeFATE/releases/download/${version}/kubefate-k8s-${version}.tar.gz
 ```
 
 解压之后安装就可以使用
 
 ```bash
-mkdir -p kubefate
-tar -zxvf -C kubefate kubefate-k8s-${version}.tar.gz 
-chmod +x ./kubefate && sudo mv ./kubefate /usr/bin
+$ mkdir -p kubefate
+$ tar -zxvf -C kubefate kubefate-k8s-${version}.tar.gz 
+$ chmod +x ./kubefate && sudo mv ./kubefate /usr/bin
 ```
 
 解压之后得到这些文件
@@ -138,7 +138,7 @@ KubeFATE使用之前你需要在Kubernetes上部署KubeFATE server。
 还包含KubeFATE所使用的秘钥，MySQL的用户名密码和KubeFATE的用户名密码，部署之前建议先修改一下。
 
 ```bash
-kubectl apply -f rbac-config.yaml
+$ kubectl apply -f rbac-config.yaml
 ```
 
 接下来就可以部署KubeFATE server了。
@@ -163,7 +163,7 @@ KubeFATE命令行是KubeFATE server的API调用实现，通过架构图我们知
 例如：
 
 ```bash
-echo "192.168.100.123 kubefate.net"  >> /etc/hosts
+$ echo "192.168.100.123 kubefate.net"  >> /etc/hosts
 ```
 
 `192.168.100.123`这个ip是ingress的人口IP。
