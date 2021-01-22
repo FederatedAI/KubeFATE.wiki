@@ -166,7 +166,7 @@ KubeFATE命令行是KubeFATE server的API调用实现，通过架构图我们知
 $ echo "192.168.100.123 kubefate.net"  >> /etc/hosts
 ```
 
-`192.168.100.123`这个ip是ingress的人口IP。
+`192.168.100.123`是ingress的入口IP地址。
 
 使用命令`kubefate version`检查是否连通。
 
