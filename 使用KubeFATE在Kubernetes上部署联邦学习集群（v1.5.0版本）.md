@@ -154,7 +154,7 @@ ingress.extensions/kubefate   kubefate.net   192.168.100.123   80      50s
 ```
 
 ### 添加kubefate.net到hosts文件
-因为我们要用 kubefate.net 域名来访问KubeFATE服务（该域名在ingress中定义，有需要可自行修改），需要在运行kubefate命令行所在的机器配置hosts文件（注意不一定是Kubernetes所在的机器）。如果网络环境有域名解析服务，可配置kubefate.net域名指向MiniKube机器的IP地址，这样就不用配置hosts文件。注意：下面地址192.168.100.123 要替换为你的MiniKube机器地址。
+因为我们要用 kubefate.net 域名来访问KubeFATE服务（该域名在ingress中定义，有需要可自行修改），需要在运行kubefate命令行所在的机器配置hosts文件（注意不一定是Kubernetes所在的机器）。另外下文中部署的FATE集群默认也是使用kubefate.net作为默认域名，在部署的时候可以参考：[FATE cluster configuration](https://github.com/FederatedAI/KubeFATE/blob/master/docs/configurations/FATE_cluster_configuration.md#host-mappings)部分进行修改。如果网络环境有域名解析服务，可配置kubefate.net域名指向MiniKube机器的IP地址，这样就不用配置hosts文件。注意：下面地址192.168.100.123 要替换为你的MiniKube机器地址。
 
 ```
 sudo -- sh -c "echo \"192.168.100.123 kubefate.net\"  >> /etc/hosts"
@@ -364,6 +364,7 @@ Info            dashboard:
 
 ### 在浏览器访问FATE集群的机器上配置相关的Host信息
 **注意: 如果DNS已经配置了相关的解析，这步可以跳过**
+
 
 在Linux或者MacOS机器可以通过以下命令配置，
 ```
