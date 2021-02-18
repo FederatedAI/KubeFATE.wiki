@@ -67,8 +67,8 @@ kubefate cluster logs [options] <cluster_ID>  [modules_name]
 
 ```bash
 $ kubefate cluster list
-UUID                                	NAME     	NAMESPACE	REVISION	STATUS  	CHART	ChartVERSION	AGE 
-8b980f0b-b139-40b2-a94d-d5aebd14d913	fate-9999	fate-9999	0       	Creating	fate 	v1.5.1      	100s
+UUID                                	NAME     	NAMESPACE	REVISION	STATUS 	CHART	ChartVERSION	AGE
+8b980f0b-b139-40b2-a94d-d5aebd14d913	fate-9999	fate-9999	1       	Running	fate 	v1.5.1      	100s
 ```
 
 
@@ -81,7 +81,7 @@ UUID                                	NAME     	NAMESPACE	REVISION	STATUS  	CHART
 kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 python
 ```
 
-![python_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/python_log.png)
+![python_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/python_log.png)
 
 查看rollsite组件的日志
 
@@ -89,7 +89,7 @@ kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 python
 kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 rollsite
 ```
 
-![rollsite_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/rollsite_log.png)
+![rollsite_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/rollsite_log.png)
 
 #### 持续监控组件的日志
 
@@ -99,7 +99,7 @@ kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 rollsite
 kubefate cluster logs -f 8b980f0b-b139-40b2-a94d-d5aebd14d913 python
 ```
 
-![python_flow_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/python_flow_log.png)
+![python_flow_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/python_flow_log.png)
 
 #### 持续监控集群所有组件的日志
 
@@ -107,7 +107,7 @@ kubefate cluster logs -f 8b980f0b-b139-40b2-a94d-d5aebd14d913 python
 kubefate cluster logs -f 8b980f0b-b139-40b2-a94d-d5aebd14d913
 ```
 
-![all_flow_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/all_flow_log.png)
+![all_flow_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/all_flow_log.png)
 
 #### 监控错误日志
 
@@ -115,7 +115,7 @@ kubefate cluster logs -f 8b980f0b-b139-40b2-a94d-d5aebd14d913
 kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 | grep ERROR
 ```
 
-![error_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/error_log.png)
+![error_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/error_log.png)
 
 #### 查看单个任务日志
 
@@ -123,4 +123,4 @@ kubefate cluster logs 8b980f0b-b139-40b2-a94d-d5aebd14d913 | grep ERROR
 kubefate cluster logs b4db45a6-e9b5-4350-8be3-511ea72c76cf | grep <Job_ID>
 ```
 
-![job_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/images/job_log.png)
+![job_log](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/job_log.png)
