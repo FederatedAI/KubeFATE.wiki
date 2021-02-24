@@ -1,6 +1,6 @@
 ## KubeFATE 日志聚合
 
-KubeFATE v1.5.1支持对FATE集群日志的收集功能。使用这个功能可以轻松地收集FATE 各个组件的日志。
+KubeFATE v1.5.1支持对FATE集群日志的收集功能。通过使用`kubefate cluster log`[命令](https://github.com/FederatedAI/KubeFATE/blob/master/docs/KubeFATE_command_line_user_guide.md#logs)，可以轻松地收集FATE集群各个组件，或指定单一组件的日志。
 
 ### 为什么要日志聚合
 
