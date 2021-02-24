@@ -1,5 +1,5 @@
 Welcome to the KubeFATE wiki! Find interested topic in following links:
-1. [KubeFATE FQAs](https://github.com/FederatedAI/KubeFATE/wiki/KubeFATE-FAQs)
+1. [KubeFATE FAQs](https://github.com/FederatedAI/KubeFATE/wiki/KubeFATE-FAQs)
 2. Build Two Parties FATE Cluster in One Linux Machine with MiniKube: [English](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md) [中文](https://github.com/FederatedAI/KubeFATE/wiki/%E4%BD%BF%E7%94%A8KubeFATE%E5%9C%A8Kubernetes%E4%B8%8A%E9%83%A8%E7%BD%B2%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0%E9%9B%86%E7%BE%A4%EF%BC%88v1.5.0%E7%89%88%E6%9C%AC%EF%BC%89)
 3. Deploy FATE v1.5.0 with Docker Compose: [中文](https://github.com/FederatedAI/KubeFATE/wiki/%E4%BD%BF%E7%94%A8Docker-Compose-%E9%83%A8%E7%BD%B2FATE-v1.5.0)
 4. Usage of Juypter notebook in FATE: [中文](https://github.com/FederatedAI/KubeFATE/wiki/%E5%9C%A8Juypter-Notebook%E4%B8%AD%E4%BD%BF%E7%94%A8FATE-Client%E6%9E%84%E5%BB%BA%E4%BB%BB%E5%8A%A1)
