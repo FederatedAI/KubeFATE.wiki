@@ -70,7 +70,7 @@ Q: How does KubeFATE support PodSecurityPolicy (PSP) of k8s?
 A: You can support PSP by configuring the following configuration of cluster.yaml
 
 ```bash
-persistence:
+podSecurityPolicy:
    enabled: true
 ```
 
