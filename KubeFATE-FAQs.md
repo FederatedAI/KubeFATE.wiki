@@ -86,7 +86,7 @@ A: You can configure your own imagePullSecrets:
 ```bash
 image:
   imagePullSecrets:
-   -name: myregistrykey
+  - name: myregistrykey
 ```
 
 Then create your own imagePullSecrets under the corresponding namespace, refer to [Use image pull secrets](https://github.com/FederatedAI/KubeFATE/blob/master/docs/Use_image_pull_secrets.md).
