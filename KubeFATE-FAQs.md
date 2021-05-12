@@ -85,7 +85,7 @@ A: You can configure your own imagePullSecrets:
 
 ```bash
 image:
-   imagePullSecrets:
+  imagePullSecrets:
    -name: myregistrykey
 ```
 
