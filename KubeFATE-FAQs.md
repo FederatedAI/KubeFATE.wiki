@@ -60,3 +60,33 @@ details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.Invoca
   kubectl edit configmap egg-config -n fate-9999
   ```
   by default, the `eggroll.computing.processor.session.max.count` is set to 16, change it to match your CPU processor, then save it and restart the egg pod. The egg pod with restart by itself.
+
+
+## Kubernetes
+
+
+Q: How does KubeFATE support PodSecurityPolicy (PSP) of k8s?
+
+A: You can support PSP by configuring the following configuration of cluster.yaml
+
+```bash
+persistence:
+   enabled: true
+```
+
+When deploying, KubeFATE will create PodSecurityPolicy and the corresponding role, rolebinding and serviceaccount resources.
+
+
+
+
+Q: How to break through the DockerHub's limit on the number of times to pull images.
+
+A: You can configure your own imagePullSecrets:
+
+```bash
+image:
+   imagePullSecrets:
+   -name: myregistrykey
+```
+
+Then create your own imagePullSecrets under the corresponding namespace, refer to [Use image pull secrets](https://github.com/FederatedAI/KubeFATE/blob/master/docs/Use_image_pull_secrets.md).
