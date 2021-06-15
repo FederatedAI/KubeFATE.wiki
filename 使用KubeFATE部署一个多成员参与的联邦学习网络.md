@@ -90,8 +90,8 @@ exchange的类型分为两种，分别对应FATE的两种计算引擎（eggroll�
   
   ```bash
   kubectl create secret generic traffic-server-cert -n fate-exchange \
-  	--from-file=broker.cert.pem=proxy.fate.org/broker.cert.pem \
-  	--from-file=broker.key-pk8.pem=proxy.fate.org/broker.key-pk8.pem \
+  	--from-file=proxy.cert.pem=proxy.fate.org/proxy.cert.pem \
+  	--from-file=proxy.key-pk8.pem=proxy.fate.org/proxy.key-pk8.pem \
   	--from-file=ca.cert.pem=certs/ca.cert.pem
   ```
   
