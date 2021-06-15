@@ -22,7 +22,7 @@ KubeFATE v1.6.0支持了Spark计算引擎的exchange部署模式。
 
 ### 部署结构图
 
-![exchange-structure-diagram](images/image-20210415131600588.png)
+![exchange-structure-diagram](https://github.com/FederatedAI/KubeFATE/raw/master/docs/tutorials/images/fate-exchange.png)
 
 ### 部署环境介绍
 
@@ -385,7 +385,7 @@ min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10
 
    也可以通过FATE-Board的web页面: http://10000.fateboard.kubefate.net 来查看更多任务信息。
    
-   ![image-20210415152950724](E:\worker\kubefatedocs\docs_zh\FATE-exchange-deployment\images\image-20210415152950724.png)
+   ![fateboard](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/tutorials/images/fateborad.png)
 
 接下来就可以使用联邦学习网络计算自己的模型了。
 
