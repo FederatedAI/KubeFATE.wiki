@@ -187,7 +187,7 @@ When KubeFATE has been deployed, you can use it to deploy FATE.
 
 Using the command `kubefate cluster install`, you can use KubeFATE to install a specific FATE cluster. Using the parameter `--help`, you can make better use of KubeFATE's commands.
 
-Before installation, parameters of the cluster can be implemented by configuring cluster.yaml. For configuration details, you may refer to [introduction to configuration](#Introduction to the Configuration Settings for FATE deployment by KubeFATE).
+Before installation, parameters of the cluster can be implemented by configuring cluster.yaml. For configuration details, you may refer to [introduction to configuration](#introduction-to-the-configuration-settings-for-fate-deployment-by-kubefate) .
 
 ```bash
 $ kubefate cluster install -f cluster.yaml
@@ -328,7 +328,7 @@ Other cluster information:
 
 #### Check if FATE is Running Normally
 
-To check whether FATE can run some test jobs of FATE, you may refer to [FATE examples](https://github.com/FederatedAI/FATE/tree/master/examples) or \[usage of Notebook] (<span style="color:red">link is required here</span >) for details.
+To check whether FATE can run some test jobs of FATE, you may refer to [FATE examples](https://github.com/FederatedAI/FATE/tree/master/examples) or [usage of Notebook](https://github.com/FederatedAI/KubeFATE/wiki/Use-FATE-Client-to-Build-Jobs-in-Jupyter-Notebook) for details.
 
 #### FATE Interconnection
 
@@ -366,7 +366,7 @@ When a new Party wants to join the network, it must configure a unique PartyID i
 
 Also known as star deployment mode, it means that all parties only need to configure the information of the exchange cluster and thus can connect to other parties through exchange. Exchange is responsible for managing the cluster information of all parties
 
-If you use exchange mode for deployment, you only need to configure `rollsite.exchange` to connect to the exchange cluster. The exchange cluster needs to be configured with the information of all parties (\[exchange cluster configuration] (#FATE exchange)).
+If you use exchange mode for deployment, you only need to configure `rollsite.exchange` to connect to the exchange cluster. The exchange cluster needs to be configured with the information of all parties \([exchange cluster configuration](#fate-exchange)\).
 
 ##### Spark Mode
 
@@ -470,7 +470,7 @@ The following are the component configurations required to use the eggroll compu
   - type: exposure mode for the rollsite port, corresponding to the service type of Kubernetes
   - nodePort: if NodePort is selected above, you can configure the specific port number here. The default range of Kubernetes is (30000-32767)
   - exchange: information of the exchange (i.e., IP address and port) that rollsite connects to
-  - partyList: information of the other party connected by FATE. If you want to connect to a FATE that has been deployed by KubeFATE, you can [view FATE cluster information] (#View FATE cluster information) based on the above to get partyId, NodePort, and NodeIP.
+  - partyList: information of the other party connected by FATE. If you want to connect to a FATE that has been deployed by KubeFATE, you can [view FATE cluster information](#view-fate-cluster-information) based on the above to get partyId, NodePort, and NodeIP.
   - nodeSelector: assign Pod to a certain node, [nodeselector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector)
 - nodemanager: some configuration settings for the nodemanager component
   - count: number of nodemanagers deployed
@@ -555,7 +555,7 @@ The following are the component configurations required to use the Spark compute
 
 #### FATE Serving Configuration Settings
 
-FATE-Serving deployment is the same as the above. For the same configurations, refer to the [common parts ] (#common parts) of both parties.
+FATE-Serving deployment is the same as the above. For the same configurations, refer to the [common parts](#common-portions) of both parties.
 
 FATE-Serving deployment requires three modules, namely \[servingProxy, servingRedis, servingServer]
 
