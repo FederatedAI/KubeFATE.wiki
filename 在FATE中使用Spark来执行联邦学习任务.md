@@ -56,7 +56,7 @@ eggroll集群中有三种不同类型的节点，分别是Cluster Manager、Node
 2. 基于"docker-compose"的集群安装部署可以参考[使用Docker Compose 部署 FATE](https://github.com/FederatedAI/KubeFATE/blob/master/docker-deploy/README_zh.md)，只需要把配置文件中的`computing_backend`设置成`spark`即可，在真正部署的时候会以容器的方式拉起HDFS、Spark等服务。
 3. 基于"kubernetes"的集群部署可以参考[Kubernetes部署方案](https://github.com/FederatedAI/KubeFATE/blob/master/k8s-deploy/README_zh.md)，创建集群时使用"cluster-spark.yaml"文件即可创建一个基于k8s的FATE On Spark集群，至于Spark节点的数量也可以在这个文件中定义。
 
-**注意**： 目前经过验证的Spark、HDFS以及RabbitMQ的版本分别为2.4，2.7和3.8
+**注意**： 目前经过验证的Spark、HDFS以及RabbitMQ的版本分别为2.4，2.7和3.6
 
 对于想要利用现有Spark集群的用户来说，除了需要部署其他依赖的服务之外还需要解决FATE的python包依赖，具体措施是给所有要运行联邦学习工作负载的Spark节点进行如下操作：
 1. 创建新目录放置文件
