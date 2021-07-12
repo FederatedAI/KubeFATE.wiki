@@ -62,7 +62,7 @@ As mentioned in the previous subsection, using Spark as the compute engine is al
 2. For cluster installation and deployment based on "docker-compose", refer to [Using Docker Compose to Deploy FATE](https://github.com/FederatedAI/KubeFATE/blob/master/docker-deploy/README_zh.md), provided that you set `computing_backend` to `spark` in the configuration file. During real deployment, HDFS, Spark and other services will be pulled up in the form of containers.
 3. For cluster deployment based on "kubernetes", refer to [Kubernetes Deployment Scheme](https://github.com/FederatedAI/KubeFATE/blob/master/k8s-deploy/README_zh.md). When creating a cluster, you just use "cluster-spark.yaml" file and thus can create a FATE On Spark cluster based on k8s. You can also define the number of Spark nodes in this file.
 
-**Note:** So far, the recommended versions of Spark, HDFS and RabbitMQ are 2.4, 2.7 and 3.8 respectively
+**Note:** So far, the recommended versions of Spark, HDFS and RabbitMQ are 2.4, 2.7 and 3.6 respectively
 
 For users who want to use an existing Spark cluster, in addition to deploying other dependent services, they also need to solve the problem of FATE's dependency on the python package. Specifically, they will need to execute the following commands for all Spark nodes that need to run the federated learning workload:
 
