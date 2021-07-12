@@ -79,6 +79,7 @@ $ git clone https://github.com/FederatedAI/FATE/tree/v1.5.0
 
 // 添加python依赖路径
 $ echo "export PYTHONPATY=/data/projects/fate/python" >> /data/projects/python/venv/bin/activate
+$ echo "export PYTHONPATY=/data/projects/fate/python" >> $SPARK_HOME/spark-env.sh
 ```
 
 4. 进入python的虚拟环境
