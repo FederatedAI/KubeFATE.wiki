@@ -89,6 +89,7 @@ $ git clone https://github.com/FederatedAI/FATE/tree/v1.5.0
 
 // Add python dependency path
 $ echo "export PYTHONPATY=/data/projects/fate/python" >> /data/projects/python/venv/bin/activate
+$ echo "export PYTHONPATY=/data/projects/fate/python" >> $SPARK_HOME/spark-env.sh
 ```
 
 4. Enter the virtual environment of python
