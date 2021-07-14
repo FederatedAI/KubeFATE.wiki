@@ -2,7 +2,7 @@
 
 The [FATE](https://github.com/FederatedAI/FATE) project, an open-source federated learning framework, has released the v1.5 version recently. As a long-term support version (LTS), it highly improved performance and stability from previous versions. It is recommended that users update FATE to this version.
 
-FATE v1.5 includes two important changes: one is support for Spark as the underlying computing engine; the other is to provide development tool, ["fate\_client"](https://github.com/FederatedAI/FATE/tree/master/python/fate_client), which simplifies the interactions between users and FATE clusters . This document will focus on the use of "fate\_client" within Juypter Notebook. Users who are interested in using Spark as the underlying computing engine can follow this series of documents, where we will introduce its architecture and usage in the future.
+FATE v1.5 includes two important changes: one is support for Spark as the underlying computing engine; the other is to provide development tool, ["fate\_client"](https://github.com/FederatedAI/FATE/tree/master/python/fate_client), which simplifies the interactions between users and FATE clusters . This document will focus on the use of "fate\_client" within Jupyter Notebook. Users who are interested in using Spark as the underlying computing engine can follow this series of documents, where we will introduce its architecture and usage in the future.
 
 ## Preparing the Jupyter Notebook Environment
 
@@ -14,14 +14,14 @@ The way to access Notebook service varies depending on the deployment mode, with
 
 - Kubernetes deployment: access by domain name, such as accessing the Notebook of party 9999 by "9999.notebook.kubefate.net". For detailed domain name settings, refer to ["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file).
 
-For users who have not used KubeFATE to deploy the cluster, they also need to enable the Juypter Notebook service and install "fate\_client" through pip. Assuming that a user already has a `python 3.7` environment, the steps are as follows:
+For users who have not used KubeFATE to deploy the cluster, they also need to enable the Jupyter Notebook service and install "fate\_client" through pip. Assuming that a user already has a `python 3.7` environment, the steps are as follows:
 
 ```bash
 $ pip install notebook fate-client
 $ jupyter notebook --ip=0.0.0.0 --port=20000 --allow-root --debug --no-browser --NotebookApp.token='' --NotebookApp.password=''
 ```
 
-The second command above will start the Juypter Notebook service and listen port **20000**. After the service is enabled, the user can access Notebook by "IP: Port". The figure below shows how to access Notebook service via a browser.
+The second command above will start the Jupyter Notebook service and listen port **20000**. After the service is enabled, the user can access Notebook by "IP: Port". The figure below shows how to access Notebook service via a browser.
 
 ![notebook](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Notebook%20Screenshot.png)
 
