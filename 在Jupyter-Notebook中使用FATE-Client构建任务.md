@@ -2,7 +2,7 @@
 
 联邦学习开源框架[FATE](https://github.com/FederatedAI/FATE)发布了1.5版本。由于该版本为长期支持版本（LTS），因此无论是在性能和稳定性上相对于之前的版本都有了比较大的提升，建议还没有升级的用户可以及时更新。
 
-FATE在1.5有两个比较重要的改动，一个是可以使用Spark作为底层计算引擎；另一个则是提供了["fate_client"](https://github.com/FederatedAI/FATE/tree/master/python/fate_client)开发工具。后者在很大程度上方便了用户与FATE集群的交互,本文将配合Juypter Notebook来着重介绍"fate_client"的使用。而对使用Spark作为底层计算引擎感兴趣的读者可以关注本系列文章，我们将会在后续文章中对其架构和使用进行介绍。
+FATE在1.5有两个比较重要的改动，一个是可以使用Spark作为底层计算引擎；另一个则是提供了["fate_client"](https://github.com/FederatedAI/FATE/tree/master/python/fate_client)开发工具。后者在很大程度上方便了用户与FATE集群的交互,本文将配合Jupyter Notebook来着重介绍"fate_client"的使用。而对使用Spark作为底层计算引擎感兴趣的读者可以关注本系列文章，我们将会在后续文章中对其架构和使用进行介绍。
 
 ## Jupyter Notebook环境准备
 
@@ -14,12 +14,12 @@ Notebook服务的访问方式根据部署方式而异，详情如下：
 
 - kubernetes方式部署：通过域名方式访问，如通过"9999.notebook.kubefate.net"来访问party 9999的notebook，域名的设置详情请参考["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file)。
 
-对于没有使用KubeFATE来部署集群的用户，则需要额外启动Juypter Notebook服务和通过pip的方式安装"fate_client"。假设用户已经具备`python 3.7`环境则步骤如下：
+对于没有使用KubeFATE来部署集群的用户，则需要额外启动Jupyter Notebook服务和通过pip的方式安装"fate_client"。假设用户已经具备`python 3.7`环境则步骤如下：
 ```bash
 $ pip install notebook fate-client
 $ jupyter notebook --ip=0.0.0.0 --port=20000 --allow-root --debug --no-browser --NotebookApp.token='' --NotebookApp.password=''
 ```
-上面的第二条命令会启动Juypter Notebook服务并监听**20000**端口，待服务启动完毕后则可以通过的方式"IP：Port"的方式访问Notebook，下图展示通过浏览器访问Notebook服务。
+上面的第二条命令会启动Jupyter Notebook服务并监听**20000**端口，待服务启动完毕后则可以通过的方式"IP：Port"的方式访问Notebook，下图展示通过浏览器访问Notebook服务。
 
 ![notebook](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/images/Notebook%20Screenshot.png)
 
