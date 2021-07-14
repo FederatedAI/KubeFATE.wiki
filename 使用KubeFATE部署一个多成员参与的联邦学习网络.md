@@ -84,7 +84,7 @@ exchange的类型分为两种，分别对应FATE的两种计算引擎（eggroll�
 
   
 
-- Spark（ATS）
+- **Spark**（ATS）
 
   在部署使用Spark作为计算引擎的exchange的时候，需要先解决各个Party和exchange之间的证书配置，参考这个（[pulsar与ATS的证书生成](https://github.com/FederatedAI/FATE/blob/v1.6.0/cluster-deploy/doc/fate_on_spark/FATE_on_spark_with_pulsar_zh.md)）文档，生成exchange的证书，将证书导入k8s：
   
@@ -308,7 +308,7 @@ Exchange的配置参考[exchange更新配置](#更新配置)。
 查看cluster的状态是否是`Running`确认是否成功运行。
 
 ```bash
-(party-999)$ kubefate cluster ls
+(party-9999)$ kubefate cluster ls
 ```
 
 ### 依次增加多个参与方
