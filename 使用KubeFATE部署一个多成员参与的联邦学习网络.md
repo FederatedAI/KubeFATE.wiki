@@ -313,7 +313,7 @@ Exchange的配置参考[exchange更新配置](#更新配置)。
 
 ### 依次增加多个参与方
 
-参照前边的[Party配置](#配置Party)，分别配置Party-888和Party-10000，然后部署对应的FATE集群，加入到联邦网络中。
+参照前边的[Party配置](#配置Party)，分别配置Party-8888和Party-10000，然后部署对应的FATE集群，加入到联邦网络中。
 
 ### 测试
 
@@ -355,7 +355,7 @@ Exchange的配置参考[exchange更新配置](#更新配置)。
 
 如何两两之间互通测试通过，我们就可以跑一个三方的min_test来测试多方的任务训练。
 
-min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10000作为Guest，Party-999作为Host，Party-8888作为Arbiter。
+min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10000作为Guest，Party-9999作为Host，Party-8888作为Arbiter。
 
 1. 首先在各个Party的FATE上传min_test的数据集。
 
@@ -371,7 +371,7 @@ min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10
 
 2. 在其中一个Party上发起训练任务。
 
-   我们在Party-1000发起任务
+   我们在Party-10000发起任务
 
    ```bash
    kubectl -n fate-10000 exec -it svc/fateflow -c python -- bash
