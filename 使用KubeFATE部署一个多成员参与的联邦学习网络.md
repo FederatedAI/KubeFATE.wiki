@@ -321,9 +321,9 @@ Exchange的配置参考[exchange更新配置](#更新配置)。
 
 #### 多方连接测试
 
-同个不同方的toy_example测试确定双方互通。
+每个不同的两方测试toy_example确认双方互通。
 
-1. Party-9999 和Party-10000
+1. Party-9999和Party-10000
 
    通过命令行进入Party-9999的python container。然后运行toy命令
 
