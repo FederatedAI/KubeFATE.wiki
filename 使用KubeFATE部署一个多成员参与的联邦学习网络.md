@@ -12,7 +12,7 @@
 
 ## KubeFATE对exchange的支持
 
-KubeFATE v1.6.0支持了Spark计算引擎的exchange部署模式。
+KubeFATE v1.6.0支持了Spark和Eggroll计算引擎的exchange部署模式。
 
 ## 联邦学习组织搭建
 
