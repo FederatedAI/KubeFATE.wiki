@@ -2,6 +2,7 @@
 As [FATE on Spark](https://github.com/FederatedAI/KubeFATE/wiki/Execute-Federated-Learning-Tasks-With-Spark-in-FATE) mentioned, FATE support to use of Spark, HDFS, and Pulsar as its computing, storage, and federation engine respectively. This document targets how to leverage these external services with KubeFATE.
 
 The following figure describes the overall architecture of the deployment, while components except Spark and HDFS are running on the Kubernetes.
+
 ![leverage external spark cluster](https://github.com/jiahaoc1993/KubeFATE/blob/feat/add-wiki-relevant-figure/docs/images/leverage_external_spark_cluster.png)
 
 ## Spark and HDFS version requirements
