@@ -177,7 +177,9 @@ exchange的类型分为两种，分别对应FATE的两种计算引擎（eggroll�
 (exchange)$ kubefate cluster ls
 ```
 
-#### 更新配置
+### 部署Party
+
+#### 添加Party
 
 对应已经运行的exchange集群，新的Party加入,需要新增加Party信息，那么你可以修改`cluster-exchange.yaml`文件添加新的Party。然后呢使用kubefate的update命令更新到exchange集群。
 
@@ -186,12 +188,6 @@ exchange的类型分为两种，分别对应FATE的两种计算引擎（eggroll�
 ```
 
 然后稍等片刻就可以生效（这是因为程序对party信息的加载有一个小的时间周期）。
-
-### 增加参与方到exchange
-
-在一个已经存在exchange的联邦网络中，新Party的加入变得简单，只需要配置Party和exchange的之间的信息就可以成功加入网络。
-
-Exchange的配置参考[exchange更新配置](#更新配置)。
 
 #### 配置Party
 
@@ -388,6 +384,12 @@ min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10
    ![fateboard](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/tutorials/images/fateborad.png)
 
 接下来就可以使用联邦学习网络计算自己的模型了。
+
+### 增加参与方到exchange
+
+在一个已经存在exchange的联邦网络中，新Party的加入变得简单，只需要配置Party和exchange的之间的信息就可以成功加入网络。
+
+Exchange的配置参考[exchange更新配置](#更新配置)。
 
 ## 下一步
 
