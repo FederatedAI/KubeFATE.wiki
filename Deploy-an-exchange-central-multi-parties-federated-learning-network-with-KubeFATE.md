@@ -1,14 +1,14 @@
-FATE (Federated AI Technology Enabler) is an industrial grade framework designed to support Federated Learning architectures and secure computation of any machine learning algorithms. Discover the value of data and protect data privacy and security.
+Federated learning is a machine learning framework that protects data privacy. It can effectively help multiple institutions to perform data usage and machine learning modeling while meeting the requirements of user privacy protection, data security, and government regulations. Discover the value of data and protect data privacy and security.
 
 ### Encounter problems
 
 In the deployment of federated learning applications, multiple institutions are required to participate together and join the federated network organization. However, too many participants are difficult to manage.
 
-The traditional model can use simple links between various agencies. When the federated network organization has more and more members, the configuration information management between agencies becomes very complicated.
+The traditional model can use simple links between various agencies. When the federated network organization grows larger, the configuration information management between agencies becomes very complicated.
 
 ### Solution
 
-Using the exchange deployment model can easily and conveniently deal with the network construction of multi-member organizations. Members can discover each other through the core exchange, and it becomes very simple to manage the federated learning network.
+Using the exchange deployment model can easily and conveniently deal with the network construction of multi-member organizations. Members can discover each other through the core exchange, This becomes very simple to manage the federated learning network.
 
 ## KubeFATE support for exchange
 
@@ -167,7 +167,7 @@ Configure the YAML file and use exchange's `kubefate` deployment,
 (exchange)$ kubefate cluster install -f ./cluster-exchange.yaml
 ```
 
-Check whether the status of the cluster is `Running` to confirm whether it runs successfully.
+Check the status of the cluster is `Running` to confirm whether it deploys successfully.
 
 ```bash
 (exchange)$ kubefate cluster ls
@@ -175,7 +175,7 @@ Check whether the status of the cluster is `Running` to confirm whether it runs 
 
 #### Update configuration
 
-Corresponding to the already running exchange cluster, new party wants to join, the party information needs to be added, so you can modify the `cluster-exchange.yaml` file to add a new party. Then use the update command of KubeFATE to update to the exchange cluster.
+When a new party wants to join an already running exchange cluster, the party information needs to be added, Modify the `cluster-exchange.yaml` file to add a new party. Then use the update command of KubeFATE to update to the exchange cluster.
 
 ```bash
 (exchange)$ kubefate cluster update -f ./cluster-exchange.yaml
@@ -270,7 +270,7 @@ Through the above deployment, we have successfully deployed a federated learning
 
 #### Multi-parties connection test
 
-The toy_example test of the different party confirms that the two parties can communicate with each other.
+Use toy_example test for different party confirms that the two parties can communicate with each other.
 
 1. Party-9999 and Party-10000
 
@@ -292,11 +292,11 @@ The toy_example test of the different party confirms that the two parties can co
    kubectl -n fate-8888 exec -it svc/fateflow -c python -- bashcd ../examples/toy_example/python run_toy_example.py 8888 9999 1 
    ```
 
-Finally, the log appears similar to `success to calculate secure_sum, it is 2000.0000000000002`, it means the toy_example communicate test is successful.
+Finally, if the log appears similar to `success to calculate secure_sum, it is 2000.0000000000002`, it means the toy_example communicate test is successful.
 
 #### Multi-parties training test
 
-If the intercommunication test between the two is passed, we can run a three-party min_test to test the multi-parties task training.
+If the intercommunication test between two parties is passed, we can run a three-party min_test to test the multi-parties task training.
 
 The task of min_test requires the participation of three parties, Guest, Host and Arbiter. We use Party-10000 as the Guest, Party-9999 as the Host, and Party-8888 as the Arbiter.
 
@@ -320,13 +320,13 @@ The task of min_test requires the participation of three parties, Guest, Host an
 
 3. View the task results.
 
-   The test task of min_test needs to run for some time. Wait for the task to end. You can view the running result through the log on the command line.
+   The test of min_test needs to run for some time. Wait for the task to end. You can view the running result through the log on the command line.
 
    You can also check the FATE-Board web page: http://10000.fateboard.kubefate.net for more task information.
 
    ![fateboard](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/tutorials/images/fateborad.png)
 
-Then you can use the federated learning network to calculate your own model.
+Finally, you can use the federated learning network to train your own model.
 
 ## Next step
 
