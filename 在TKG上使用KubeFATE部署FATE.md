@@ -1,5 +1,3 @@
-## 在TKG上使用KubeFATE部署FATE
-
 TKG(Tanzu Kubernetes Grid) 集群是由 VMware 构建、签名和支持的开源 Kubernetes 容器编排平台的完整分发版。可以通过使用 Tanzu Kubernetes Grid 服务在主管集群上置备和运行 Tanzu Kubernetes 集群。主管集群是启用了 vSphere with Tanzu 的 vSphere 集群。
 
 接下来我们一起看下如何在TKG上运行FATE。
