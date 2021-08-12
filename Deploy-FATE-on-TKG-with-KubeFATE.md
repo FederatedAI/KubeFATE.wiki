@@ -402,7 +402,7 @@ You need to write the hosts file before viewing,
 
 Then you can view the fateboard page page through the URL.
 
-![image-20210721111819068](images/image-20210721111819068.png)
+![tkg_fate_board](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/tkg_fate_board.png)
 
 #### View Notebook
 
@@ -420,7 +420,7 @@ You need to write the hosts file before viewing,
 
 Then you can view the fateboard page page through the URL.
 
-![image-20210721112347627](images/image-20210721112347627.png)
+![tkg_notebook](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/tkg_notebook.png)
 
 #### Customize UI URL
 
