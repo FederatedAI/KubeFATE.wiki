@@ -401,7 +401,7 @@ rollsite:
 
 然后就可以通过URL查看fateboard页面页面了。
 
-![image-20210721111819068](images/image-20210721111819068.png)
+![tkg_fate_board](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/tkg_fate_board.png)
 
 #### 查看notebook
 
@@ -419,7 +419,7 @@ notebook页面与FATEBoard类似，我们也在前边的部署中部署了client
 
 然后就可以通过URL查看notebook页面页面了。
 
-![image-20210721112347627](images/image-20210721112347627.png)
+![tkg_notebook](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/images/tkg_notebook.png)
 
 #### 自定义UI的URL
 
