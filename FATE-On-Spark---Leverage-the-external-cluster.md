@@ -3,7 +3,7 @@ As [FATE on Spark](https://github.com/FederatedAI/KubeFATE/wiki/Execute-Federate
 
 The following figure describes the overall architecture of the deployment, while components except Spark and HDFS are running on the Kubernetes.
 
-![leverage external spark cluster](https://github.com/jiahaoc1993/KubeFATE/blob/feat/add-wiki-relevant-figure/docs/images/leverage_external_spark_cluster.png)
+![leverage external spark cluster](https://github.com/FederatedAI/KubeFATE/blob/master/docs/images/leverage_external_spark_cluster.png)
 
 ## Spark and HDFS version requirements
 - Spark 2.4.1
