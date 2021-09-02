@@ -106,12 +106,10 @@ Assume the LB's address is "192.168.0.3", a user should specify the spark driver
 ```
 python:
   spark:
-    driver.host: 192.168.0.3      
-    driver.port: 9000
-    blockManager.port: 8000
-    driver.bindAddress: 0.0.0.0
-    spark.pyspark.python: /data/projects/python/venv/bin/python
-    spark.pyspark.driver.python: python
+    driverHost: 192.168.0.3      
+    driverStartPort: 9000
+    blockManagerStartPort: 8000
+    pysparkPython: /data/projects/python/venv/bin/python
 ```
 
 Or a user can update the "spark-defaults.conf" part for "python-config" configmap relevantly.
