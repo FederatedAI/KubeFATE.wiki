@@ -637,12 +637,12 @@ $ cat <<EOF | sudo tee serving-exchange.yaml
 name: fate-serving-exchange
 namespace: fate-serving-exchange
 chartName: fate-serving
-chartVersion: v1.5.0
+chartVersion: v2.0.0
 partyId: exchange
 modules:
-  - rollsite
+  - servingProxy
 
-rollsite: 
+servingProxy: 
   type: NodePort
   nodePort: 30006
   partyList:
