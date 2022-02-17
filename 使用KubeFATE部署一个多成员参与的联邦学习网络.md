@@ -379,7 +379,7 @@ min_test的任务需要三方参与，Guest，Host和Arbiter。我们将Party-10
 
    min_test的测试任务需要运行一些时间，等待任务结束，可以通过命令行的日志查看运行结果。
 
-   也可以通过FATE-Board的web页面: http://10000.fateboard.kubefate.net 来查看更多任务信息。
+   也可以通过FATE-Board的web页面: http://10000.fateboard.example.com 来查看更多任务信息。
    
    ![fateboard](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/tutorials/images/fateborad.png)
 

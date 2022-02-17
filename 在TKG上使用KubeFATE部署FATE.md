@@ -34,7 +34,7 @@ $ # 这个代表在两个工作目录同时运行
 | 项                  | PartyA              | PartyB              |
 | ------------------- | ------------------- | ------------------- |
 | PartyID             | 9999                | 10000               |
-| KubeFATE serviceurl | partya.kubefate.net | partyb.kubefate.net |
+| KubeFATE serviceurl | partya.example.com | partyb.example.com |
 | Kubernetes context  | tkc-1               | tkc-2               |
 | ingress IP          | 192.168.18.131      | 192.168.20.135      |
 
@@ -129,7 +129,7 @@ $ chmod +x ./kubefate && sudo mv ./kubefate /usr/bin
 ...
 spec:
   rules:
-    - host: partya.kubefate.net
+    - host: partya.example.com
       http:
         paths:
 ...
@@ -140,7 +140,7 @@ spec:
 ...
 spec:
   rules:
-    - host: partyb.kubefate.net
+    - host: partyb.example.com
       http:
         paths:
 ...
@@ -149,11 +149,11 @@ spec:
 写入hosts文件
 
 ```bash
-(PartyA)$ echo "192.168.18.131 partya.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 partya.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 partyb.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 partyb.example.com" >> /etc/hosts
 ```
 
 *如果使用私有镜像仓库，就需要修改`kubefate.yaml`中镜像相关的字段*。
@@ -171,7 +171,7 @@ user:
   username: admin
   password: admin
 
-serviceurl: partya.kubefate.net
+serviceurl: partya.example.com
 ```
 
 ```bash
@@ -185,7 +185,7 @@ user:
   username: admin
   password: admin
 
-serviceurl: partyb.kubefate.net
+serviceurl: partyb.example.com
 ```
 
 ##### 检查KubeFATE
@@ -387,16 +387,16 @@ rollsite:
 
 #### 查看FATEboard
 
-我们在前边的部署中部署了fateboard组件，那么默认情况下可以通过访问http://<partyID>.fateboard.kubefate.net来查看fateboard页面。
+我们在前边的部署中部署了fateboard组件，那么默认情况下可以通过访问http://<partyID>.fateboard.example.com来查看fateboard页面。
 
 当然在查看之前需要写入hosts文件
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.fateboard.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 9999.fateboard.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.fateboard.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 10000.fateboard.example.com" >> /etc/hosts
 ```
 
 然后就可以通过URL查看fateboard页面页面了。
@@ -405,16 +405,16 @@ rollsite:
 
 #### 查看notebook
 
-notebook页面与FATEBoard类似，我们也在前边的部署中部署了client组件，那么默认情况下可以通过访问http://<partyID>.notebook.kubefate.net来查看notebook页面。
+notebook页面与FATEBoard类似，我们也在前边的部署中部署了client组件，那么默认情况下可以通过访问http://<partyID>.notebook.example.com来查看notebook页面。
 
 当然在查看之前需要写入hosts文件
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 9999.notebook.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 10000.notebook.example.com" >> /etc/hosts
 ```
 
 然后就可以通过URL查看notebook页面页面了。

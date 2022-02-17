@@ -158,12 +158,12 @@ You can see that the 5 Kubernetes components were successfully created. If the p
 
 ##### KubeFATE Command Line Connection
 
-KubeFATE command line is the API call implementation of KubeFATE server. From the architecture diagram, we can see that FATE is deployed by KubeFATE via KubeFATE server calling the Kubernetes API, and the communication between the KubeFATE command line and KubeFATE server is implemented through the URL, <u>kubefate.net</u> as disclosed by Ingress, so the KubeFATE command line can be used on any machine that can access Ingress, and you only need to configure the hosts file.
+KubeFATE command line is the API call implementation of KubeFATE server. From the architecture diagram, we can see that FATE is deployed by KubeFATE via KubeFATE server calling the Kubernetes API, and the communication between the KubeFATE command line and KubeFATE server is implemented through the URL, <u>example.com</u> as disclosed by Ingress, so the KubeFATE command line can be used on any machine that can access Ingress, and you only need to configure the hosts file.
 
 Example:
 
 ```bash
-$ echo "192.168.100.123 kubefate.net"  >> /etc/hosts
+$ echo "192.168.100.123 example.com"  >> /etc/hosts
 ```
 
 `192.168.100.123` is the IP address of Ingress.
@@ -290,8 +290,8 @@ Spec        	backend: eggroll
             	servingPort: 30105                  
             	                                    
 Info        	dashboard:                          
-            	- 10000.notebook.kubefate.net       
-            	- 10000.fateboard.kubefate.net      
+            	- 10000.notebook.example.com       
+            	- 10000.fateboard.example.com      
             	ip: 192.168.10.2                   
             	pod:                                
             	- clustermanager-76bb7d4dd4-hhpw6   

@@ -12,7 +12,7 @@ Notebook服务的访问方式根据部署方式而异，详情如下：
 
 - docker-compose方式部署：访问部署节点的20000端口，如192.168.0.1:20000。
 
-- kubernetes方式部署：通过域名方式访问，如通过"9999.notebook.kubefate.net"来访问party 9999的notebook，域名的设置详情请参考["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file)。
+- kubernetes方式部署：通过域名方式访问，如通过"9999.notebook.example.com"来访问party 9999的notebook，域名的设置详情请参考["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file)。
 
 对于没有使用KubeFATE来部署集群的用户，则需要额外启动Jupyter Notebook服务和通过pip的方式安装"fate_client"。假设用户已经具备`python 3.7`环境则步骤如下：
 ```bash

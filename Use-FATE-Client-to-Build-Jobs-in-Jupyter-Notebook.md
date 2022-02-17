@@ -12,7 +12,7 @@ The way to access Notebook service varies depending on the deployment mode, with
 
 - Docker-compose deployment: access port 20000 of deployment node, such as 192.168.0.1:20000.
 
-- Kubernetes deployment: access by domain name, such as accessing the Notebook of party 9999 by "9999.notebook.kubefate.net". For detailed domain name settings, refer to ["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file).
+- Kubernetes deployment: access by domain name, such as accessing the Notebook of party 9999 by "9999.notebook.example.com". For detailed domain name settings, refer to ["optional-add-kubefatenet-to-host-file"](https://github.com/FederatedAI/KubeFATE/blob/master/docs/tutorials/Build_Two_Parties_FATE_Cluster_in_One_Linux_Machine_with_MiniKube.md#optional-add-kubefatenet-to-host-file).
 
 For users who have not used KubeFATE to deploy the cluster, they also need to enable the Jupyter Notebook service and install "fate\_client" through pip. Assuming that a user already has a `python 3.7` environment, the steps are as follows:
 

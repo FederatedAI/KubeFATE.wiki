@@ -32,7 +32,7 @@ $ # This represents runs simultaneously in two working directories
 | Item                | PartyA              | PartyB              |
 | ------------------- | ------------------- | ------------------- |
 | PartyID             | 9999                | 10000               |
-| KubeFATE serviceurl | partya.kubefate.net | partyb.kubefate.net |
+| KubeFATE serviceurl | partya.example.com | partyb.example.com |
 | Kubernetes context  | tkc-1               | tkc-2               |
 | ingress IP          | 192.168.18.131      | 192.168.20.135      |
 
@@ -129,7 +129,7 @@ modify `KubeFATE serviceurl`
 ...
 spec:
   rules:
-    - host: partya.kubefate.net
+    - host: partya.example.com
       http:
         paths:
 ...
@@ -140,7 +140,7 @@ spec:
 ...
 spec:
   rules:
-    - host: partyb.kubefate.net
+    - host: partyb.example.com
       http:
         paths:
 ...
@@ -149,11 +149,11 @@ spec:
 Write to hosts file
 
 ```bash
-(PartyA)$ echo "192.168.18.131 partya.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 partya.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 partyb.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 partyb.example.com" >> /etc/hosts
 ```
 
 *If you use a private mirror warehouse, you need to modify the mirror-related fields in `kubefate.yaml`*.
@@ -171,7 +171,7 @@ user:
   username: admin
   password: admin
 
-serviceurl: partya.kubefate.net
+serviceurl: partya.example.com
 ```
 
 ```bash
@@ -185,7 +185,7 @@ user:
   username: admin
   password: admin
 
-serviceurl: partyb.kubefate.net
+serviceurl: partyb.example.com
 ```
 
 ##### Check KubeFATE
@@ -388,16 +388,16 @@ Finally, the log appears similar to `success to calculate secure_sum, it is 2000
 
 #### View FATEboard
 
-We deployed the fateboard component in the previous deployment, so by default, you can view the fateboard page by visiting http://<partyID>.fateboard.kubefate.net.
+We deployed the fateboard component in the previous deployment, so by default, you can view the fateboard page by visiting http://<partyID>.fateboard.example.com.
 
 You need to write the hosts file before viewing,
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.fateboard.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 9999.fateboard.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.fateboard.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 10000.fateboard.example.com" >> /etc/hosts
 ```
 
 Then you can view the fateboard page page through the URL.
@@ -406,16 +406,16 @@ Then you can view the fateboard page page through the URL.
 
 #### View Notebook
 
-The notebook page is similar to FATEBoard. We also deployed the client component in the previous deployment. By default, you can view the notebook page by visiting http://<partyID>.notebook.kubefate.net.
+The notebook page is similar to FATEBoard. We also deployed the client component in the previous deployment. By default, you can view the notebook page by visiting http://<partyID>.notebook.example.com.
 
 You need to write the hosts file before viewing,
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.kubefate.net" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 9999.notebook.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.kubefate.net" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 10000.notebook.example.com" >> /etc/hosts
 ```
 
 Then you can view the fateboard page page through the URL.

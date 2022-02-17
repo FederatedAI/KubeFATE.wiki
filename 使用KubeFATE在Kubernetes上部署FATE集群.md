@@ -158,12 +158,12 @@ ingress.networking.k8s.io/kubefate created
 
 ##### KubeFATE命令行对接
 
-KubeFATE命令行是KubeFATE server的API调用实现，通过架构图我们知道KubeFATE部署FATE是KubeFATE server通过call Kubernetes API 来实现的，KubeFATE命令行与KubeFATE server的通信是通过Ingress暴露的URL <u>kubefate.net</u>来实现，所以KubeFATE命令行可以在任意一台可以访问Ingress入口的机器使用，只需要配置hosts文件即可。
+KubeFATE命令行是KubeFATE server的API调用实现，通过架构图我们知道KubeFATE部署FATE是KubeFATE server通过call Kubernetes API 来实现的，KubeFATE命令行与KubeFATE server的通信是通过Ingress暴露的URL <u>example.com</u>来实现，所以KubeFATE命令行可以在任意一台可以访问Ingress入口的机器使用，只需要配置hosts文件即可。
 
 例如：
 
 ```bash
-$ echo "192.168.100.123 kubefate.net"  >> /etc/hosts
+$ echo "192.168.100.123 example.com"  >> /etc/hosts
 ```
 
 `192.168.100.123`是ingress的入口IP地址。
@@ -290,8 +290,8 @@ Spec        	backend: eggroll
             	servingPort: 30105                  
             	                                    
 Info        	dashboard:                          
-            	- 10000.notebook.kubefate.net       
-            	- 10000.fateboard.kubefate.net      
+            	- 10000.notebook.example.com       
+            	- 10000.fateboard.example.com      
             	ip: 192.168.10.2                   
             	pod:                                
             	- clustermanager-76bb7d4dd4-hhpw6   

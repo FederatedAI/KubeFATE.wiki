@@ -322,7 +322,7 @@ The task of min_test requires the participation of three parties, Guest, Host an
 
    The test of min_test needs to run for some time. Wait for the task to end. You can view the running result through the log on the command line.
 
-   You can also check the FATE-Board web page: http://10000.fateboard.kubefate.net for more task information.
+   You can also check the FATE-Board web page: http://10000.fateboard.example.com for more task information.
 
    ![fateboard](https://raw.githubusercontent.com/FederatedAI/KubeFATE/master/docs/tutorials/images/fateborad.png)
 
