@@ -393,11 +393,11 @@ We deployed the fateboard component in the previous deployment, so by default, y
 You need to write the hosts file before viewing,
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.fateboard.example.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.fateboard.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.fateboard.example.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.fateboard.example.com" >> /etc/hosts
 ```
 
 Then you can view the fateboard page page through the URL.
@@ -411,11 +411,11 @@ The notebook page is similar to FATEBoard. We also deployed the client component
 You need to write the hosts file before viewing,
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.example.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.notebook.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.example.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.notebook.example.com" >> /etc/hosts
 ```
 
 Then you can view the fateboard page page through the URL.
@@ -430,8 +430,8 @@ The previous configuration uses the default URL. We can use a customize URL thro
 (PartyA)$ cat cluster.yaml
 ...
 host:
-  fateboard: 9999.fateboard.vmware.com
-  client: 9999.notebook.vmware.com
+  fateboard: party9999.fateboard.vmware.com
+  client: party9999.notebook.vmware.com
 ...
 ```
 
@@ -439,19 +439,19 @@ host:
 (PartyB)$ cat cluster.yaml
 ...
 host:
-  fateboard: 10000.fateboard.vmware.com
-  client: 10000.notebook.vmware.com
+  fateboard: party10000.fateboard.vmware.com
+  client: party10000.notebook.vmware.com
 ...
 ```
 
 Then configure the hosts file,
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.vmware.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.notebook.vmware.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.vmware.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.notebook.vmware.com" >> /etc/hosts
 ```
 
 Then we modify `kubefate cluster update` to update the cluster configuration. After the update is complete, you can access the UI interface through a custom URL.

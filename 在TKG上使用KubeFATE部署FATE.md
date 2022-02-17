@@ -392,11 +392,11 @@ rollsite:
 当然在查看之前需要写入hosts文件
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.fateboard.example.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.fateboard.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.fateboard.example.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.fateboard.example.com" >> /etc/hosts
 ```
 
 然后就可以通过URL查看fateboard页面页面了。
@@ -410,11 +410,11 @@ notebook页面与FATEBoard类似，我们也在前边的部署中部署了client
 当然在查看之前需要写入hosts文件
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.example.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.notebook.example.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.example.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.notebook.example.com" >> /etc/hosts
 ```
 
 然后就可以通过URL查看notebook页面页面了。
@@ -429,8 +429,8 @@ notebook页面与FATEBoard类似，我们也在前边的部署中部署了client
 (PartyA)$ cat cluster.yaml
 ...
 host:
-  fateboard: 9999.fateboard.vmware.com
-  client: 9999.notebook.vmware.com
+  fateboard: party9999.fateboard.vmware.com
+  client: party9999.notebook.vmware.com
 ...
 ```
 
@@ -438,19 +438,19 @@ host:
 (PartyB)$ cat cluster.yaml
 ...
 host:
-  fateboard: 10000.fateboard.vmware.com
-  client: 10000.notebook.vmware.com
+  fateboard: party10000.fateboard.vmware.com
+  client: party10000.notebook.vmware.com
 ...
 ```
 
 然后配置hosts文件。
 
 ```bash
-(PartyA)$ echo "192.168.18.131 9999.notebook.vmware.com" >> /etc/hosts
+(PartyA)$ echo "192.168.18.131 party9999.notebook.vmware.com" >> /etc/hosts
 ```
 
 ```bash
-(PartyB)$ echo "192.168.20.135 10000.notebook.vmware.com" >> /etc/hosts
+(PartyB)$ echo "192.168.20.135 party10000.notebook.vmware.com" >> /etc/hosts
 ```
 
 然后我们更新kubefate cluster update更新cluster配置。更新完成之后，就可以通过 自定义的URL访问UI界面了。

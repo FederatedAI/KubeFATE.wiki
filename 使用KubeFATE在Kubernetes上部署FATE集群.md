@@ -290,8 +290,8 @@ Spec        	backend: eggroll
             	servingPort: 30105                  
             	                                    
 Info        	dashboard:                          
-            	- 10000.notebook.example.com       
-            	- 10000.fateboard.example.com      
+            	- party10000.notebook.example.com       
+            	- party10000.fateboard.example.com      
             	ip: 192.168.10.2                   
             	pod:                                
             	- clustermanager-76bb7d4dd4-hhpw6   
