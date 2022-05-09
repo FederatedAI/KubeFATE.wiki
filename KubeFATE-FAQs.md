@@ -12,7 +12,7 @@ Login to the machine where the cluster is located, and run:
 TBD
 
 ### 3. How to resolve the issue: "can not upload file over 100M with spark backend"
-We are planning to fix the issue by Kubefate v1.9.0, before that happens, if you are using docker compose to deploy a FATE cluster, then please check the work aournd [here](https://github.com/FederatedAI/KubeFATE/issues/579)
+We are planning to fix the issue by Kubefate v1.9.0, before that happens, if you are using docker compose to deploy a FATE cluster, please check the workaround [here](https://github.com/FederatedAI/KubeFATE/issues/579).
 
 ## Usage
 
