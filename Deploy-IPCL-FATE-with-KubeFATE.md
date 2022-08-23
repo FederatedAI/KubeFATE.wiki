@@ -89,7 +89,7 @@ NGINX Ingress controller
 -------------------------------------------------------------------------------
 ```
 
-## Build IPCL FATE images
+## Build IPCL FATE images (Optional)
 
 ### Get code
 
