@@ -4,7 +4,7 @@ Intel Paillier Cryptosystem Library is an open-source library which provides acc
 
 FATE supports the use of Intel Paillier Cryptosystem Library to accelerate partial encryption and decryption calculations
 
-## Prerequisites
+## 1. Prerequisites
 
 - Systems that support AVX512IFMA
 - Docker 18+
@@ -12,7 +12,7 @@ FATE supports the use of Intel Paillier Cryptosystem Library to accelerate parti
 - Support Kubernetes 19+
 - Kubernetes supports Ingress-controller
 
-### Check the environment
+### 1.1 Check the environment
 
 Check AVX512IFMA
 
@@ -89,9 +89,9 @@ NGINX Ingress controller
 -------------------------------------------------------------------------------
 ```
 
-## Build IPCL FATE images (Optional)
+## 2. Build IPCL FATE images (Optional)
 
-### Get code
+### 2.1 Get code
 
 - FATE
 
@@ -114,7 +114,7 @@ git clone -b v1.1.3 https://github.com/intel/pailliercryptolib_python.git
 git clone https://github.com/FederatedAI/FATE-Builder.git
 ```
 
-### Build
+### 2.2 Build
 
 Building IPCL-enabled FATE images using FATE-Builder
 
@@ -158,7 +158,7 @@ federatedai/nginx                                1.9.0-release             9b279
 federatedai/base-image                           1.9.0-release             2fd8d8fc9820   2 weeks ago      1.53GB
 ```
 
-## Deploy IPCL's FATE
+## 3. Deploy IPCL's FATE
 
 Using KubeFATE can deploy FATE clusters that support IPCL, and can support both docker-compose and K8s deployment methods
 
@@ -166,7 +166,7 @@ Here is a demonstration of k8s deployment.
 
 Deploying FATE with k8s requires first deploying kubeFATE.
 
-### Deploy KubeFATE
+### 3.1 Deploy KubeFATE
 
 KubeFATE supports IPCL FATE since v1.9.0, please ensure that fate_version is greater than or equal to v1.9.0
 
@@ -191,7 +191,7 @@ kubefate   nginx   example.com   192.168.100.123   80      17d
 
 If nginx-ingress-controller uses NodePort to provide external services, you also need to modify the config.yaml configuration and add the corresponding NodePort after `serviceurl: example.com`, such as `serviceurl: example.com:32422`
 
-### Check KubeFATE deployment is successful
+### 3.2 Check KubeFATE deployment is successful
 
 ```bash
 ~/kubefate$ kubefate version
@@ -201,7 +201,7 @@ If nginx-ingress-controller uses NodePort to provide external services, you also
 
 If nginx-ingress-controller uses NodePort to provide external services, you also need to modify the config.yaml configuration and add the corresponding NodePort after `serviceurl: example.com`, such as `serviceurl: example.com:32422`
 
-### Change setting
+### 3.3 Change setting
 
 
 
@@ -209,7 +209,7 @@ Modify the cluster.yaml file and change `device: CPU` to `device: IPCL`.
 
 ***docker-compose deployment can also modify the corresponding configuration***
 
-### Deploy IPCL FATE
+### 3.4 Deploy IPCL FATE
 
 ```bash
 ~/kubefate$ kubefate cluster install -f cluster.yaml
@@ -223,7 +223,7 @@ UUID                                 NAME      NAMESPACE  REVISION  STATUS  CHAR
 c0d45d22-d2c8-471e-bbde-c82fafa1d3fa fate-9999 fate-9999  0         Running fate   v1.9.0        5m       
 ```
 
-## Run IPCL's FATE task test
+## 4. Run IPCL's FATE task test (Optional)
 
 Prepare the dsl files of hetero_sbt, `conf` and `dsl` respectively. Modify the encryption method to `ipcl`
 
