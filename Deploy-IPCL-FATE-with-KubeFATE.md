@@ -118,7 +118,7 @@ git clone https://github.com/FederatedAI/FATE-Builder.git
 
 Building IPCL-enabled FATE images using FATE-Builder
 
-- 1. Set configuration information
+#### 1. Set configuration information
 
 ```bash
 export FATE_DIR=/root/FATE
@@ -126,13 +126,13 @@ export IPCL_PKG_DIR=/root/pailliercryptolib_python
 export Build_IPCL=1
 ```
 
-- 2. Run build command
+#### 2. Run build command
 
 ```bash
 bash docker-build/build.sh -t 1.9.0-release all
 ```
 
-- 3. Check the built images
+#### 3. Check the built images
 
 ```bash
 $ docker images
