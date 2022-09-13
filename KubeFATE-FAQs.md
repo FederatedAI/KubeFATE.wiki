@@ -26,7 +26,7 @@ status = StatusCode.INTERNAL
 
 details = "172.18.0.8:8011: java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
 
-- First check if all containers are running normally, especially `egg`, `roll`, `mate-service` containers.
+- First check if all containers are running normally, especially `egg`, `roll`, `meta-service` containers.
 
 - It may be that computer resources are insufficient, such as memory, check the kernel log to verify if the OMM killer was invoked.
 
