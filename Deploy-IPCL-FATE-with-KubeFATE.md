@@ -116,7 +116,7 @@ git clone https://github.com/FederatedAI/FATE-Builder.git
 
 ### 2.2 Build
 
-Building IPCL-enabled FATE images using FATE-Builder
+Building IPCL-enabled FATE images using FATE-Builder，FATE image builds must use the root user.
 
 #### 1. Set configuration information
 
