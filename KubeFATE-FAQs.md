@@ -1,5 +1,6 @@
 # FAQs
 
+
 ## Docker Compose
 
 ### 1. When launching a cluster using docker-compose, the Python container initialization restarts several times.
@@ -93,3 +94,24 @@ image:
 ```
 
 Then create your own imagePullSecrets under the corresponding namespace, refer to [Use image pull secrets](https://github.com/FederatedAI/KubeFATE/blob/master/docs/Use_image_pull_secrets.md).
+
+Q: How to change the resource requirements for computing engines?
+
+With regard to "computing engines", we are talking about eggroll's nodemanger or spark's spark-worker.
+
+For these two components, they could have higher requirements for the resources in the K8s cluster.
+In the helm chart, we have set a default request for these 2 components: at least 2 cores' CPU and 4GB memory.
+For more information about resource request, please check the offical [doc](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#resource-requests-and-limits-of-pod-and-container) of K8s.
+In our cluster.yaml file, you can set the customized resource configuration for each component of FATE, including node manager and spark-worker.
+
+Take this [cluster.yaml file](https://github.com/FederatedAI/KubeFATE/blob/develop-1.9.0/k8s-deploy/examples/party-9999/cluster-spark-pulsar.yaml) as an example, we can add below lines to enlarge the resource request for spark worker:
+
+```
+spark:
+  worker:
+    replicas: 2
+    resources:
+      requests:
+        cpu: "4"
+        memory: "8Gi"
+```
