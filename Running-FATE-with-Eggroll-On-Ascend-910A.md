@@ -1,4 +1,22 @@
-# Running FATE with Eggroll On Ascend 910A
+- [1. Create a base image](#1-create-a-base-image)
+  * [1.1 Start the NPU Container](#11-start-the-npu-container)
+  * [1.2 Install Python3.9](#12-install-python39)
+  * [1.3 Install FATE](#13-install-fate)
+  * [1.4 Install Torch-NPU for Ascend 910 (Optional)](#14-install-torch-npu-for-ascend-910--optional-)
+  * [1.5 Install Eggroll](#15-install-eggroll)
+  * [1.6 Save base image](#16-save-base-image)
+- [2. Deploy and Test FATE in Standalone Model](#2-deploy-and-test-fate-in-standalone-model)
+- [3. Deploy and Test FATE in Cluster Mode](#3-deploy-and-test-fate-in-cluster-mode)
+  * [3.1 Deploy the 1st Party](#31-deploy-the-1st-party)
+    + [3.1.1 Launch MySQL](#311-launch-mysql)
+    + [3.1.2 Launch FATE + Eggroll](#312-launch-fate---eggroll)
+  * [3.2 Deploy the 2nd Party](#32-deploy-the-2nd-party)
+    + [3.2.1 Launch MySQL](#321-launch-mysql)
+    + [3.2.2 Launch FATE + Eggroll](#322-launch-fate---eggroll)
+  * [3.3 Two-Party Test](#33-two-party-test)
+    + [3.3.1 Configure the 1st Party](#331-configure-the-1st-party)
+    + [3.3.2 Configure the 2nd Party](#332-configure-the-2nd-party)
+    + [3.3.3 Two-party test](#333-two-party-test)
 
 Server configuration:
 
