@@ -5,7 +5,7 @@
   * [1.4 Install Torch-NPU for Ascend 910 (Optional)](#14-install-torch-npu-for-ascend-910--optional-)
   * [1.5 Install Eggroll](#15-install-eggroll)
   * [1.6 Save base image](#16-save-base-image)
-- [2. Deploy and Test FATE in Standalone Model](#2-deploy-and-test-fate-in-standalone-model)
+- [2. Deploy and Test FATE in Standalone Mode](#2-deploy-and-test-fate-in-standalone-mode)
 - [3. Deploy and Test FATE in Cluster Mode](#3-deploy-and-test-fate-in-cluster-mode)
   * [3.1 Deploy the 1st Party](#31-deploy-the-1st-party)
     + [3.1.1 Launch MySQL](#311-launch-mysql)
@@ -223,7 +223,7 @@ exit
 docker commit base-fate-npu-id base-fate-npu
 ```
 
-# 2. Deploy and Test FATE in Standalone Model
+# 2. Deploy and Test FATE in Standalone Mode
 
 ```bash
 docker run -u root -it --ipc=host \
