@@ -24,7 +24,7 @@ Server configuration:
 | ----- | ------------- |
 | **OS** | EulerOS 2.0 (SP8) |
 | **CPU** | Hisilicon Kunpeng 920(4*48Core @ 2.6GHz) |
-| **RAM** | 770G |
+| **RAM** | 770GB |
 | **NPU** | 8 * Ascend-910A (32G HBM) |
 
 ```
