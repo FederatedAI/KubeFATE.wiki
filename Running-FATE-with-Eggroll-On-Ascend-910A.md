@@ -205,7 +205,7 @@ exit
 docker commit base-fate-npu-id base-fate-npu
 ```
 
-# 2. Deploy and Test Standalone FATE
+# 2. Deploy and Test FATE in Standalone Model
 
 ```bash
 docker run -u root -it --ipc=host \
@@ -277,7 +277,7 @@ If successful, the screen displays a statement similar to the following:
 there are 0 failed test
 ```
 
-# 3. Deploy and Test Clustering FATE
+# 3. Deploy and Test FATE in Cluster Mode
 
 ## 3.1 Deploy the 1st Party
 
@@ -294,7 +294,7 @@ GRANT ALL PRIVILEGES ON fate_flow.* TO 'fate'@'%';
 quit
 ```
 
-### 3.1.2 Launch Fate+Eggroll
+### 3.1.2 Launch FATE + Eggroll
 
 ```bash
 docker run -u root -it --ipc=host \
@@ -446,7 +446,7 @@ GRANT ALL PRIVILEGES ON fate_flow.* TO 'fate'@'%';
 quit
 ```
 
-### 3.2.2 Launch Fate+Eggroll
+### 3.2.2 Launch FATE + Eggroll
 
 ```bash
 docker run -u root -it --ipc=host \
