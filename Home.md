@@ -11,3 +11,4 @@ Welcome to the KubeFATE wiki! Find interested topic in following links:
 10. FATE On Spark - Leverage the external cluster: [English](https://github.com/FederatedAI/KubeFATE/wiki/FATE-On-Spark---Leverage-the-external-cluster)
 11. Deploy FATE on TKG with KubeFATE: [English](https://github.com/FederatedAI/KubeFATE/wiki/Deploy-FATE-on-TKG-with-KubeFATE) [中文](https://github.com/FederatedAI/KubeFATE/wiki/%E5%9C%A8TKG%E4%B8%8A%E4%BD%BF%E7%94%A8KubeFATE%E9%83%A8%E7%BD%B2FATE)
 12. FATE whitepaper v2 [English](https://via.vmw.com/EW7N)
+13. Running FATE with Eggroll On Kunpeng CPU and Ascend 910A NPU [English](https://github.com/FederatedAI/KubeFATE/wiki/Running-FATE-with-Eggroll-On-Kunpeng-CPU-and-Ascend-910A-NPU)
